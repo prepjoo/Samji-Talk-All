@@ -16,7 +16,7 @@ const files = [];
     else if (/\.(tsx?|json|css)$/.test(name)) files.push(p);
   }
 })(join(root, 'src'));
-files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'), join(root, 'content', 'dance.json'));
+files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'), join(root, 'content', 'dance.json'), join(root, 'content', 'ladder.json'));
 for (const n of ['app.js', 'data.js', 'index.html']) files.push(join(root, 'public', 'code-app', n));
 
 let bad = 0;
@@ -46,7 +46,7 @@ for (const f of data.features) if (EARLY.includes(f.stage) && NAMES.test(`${f.na
 
 // 워드댄싱과 놀이는 1·2단계 화면이라 세 코드의 이름이 나오면 안 됩니다. ('좋아하는'의 '아하'는 빼고 봅니다)
 const EARLY_NAMES = /프렙|크립|PREP|AWHA|CRIB|균형체크|(?<![가-힣])아하/;
-for (const name of ['dance.json', 'games.json']) {
+for (const name of ['dance.json', 'games.json', 'ladder.json']) {
   readFileSync(join(root, 'content', name), 'utf8')
     .split('\n')
     .forEach((line, i) => {

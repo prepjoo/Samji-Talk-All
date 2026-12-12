@@ -13,7 +13,9 @@
 | `/embed/ai/도구이름` | 머리와 메뉴가 없는 도구 화면. 다른 앱에 끼워 넣을 때 씁니다 |
 | `/play/놀이이름` | 놀이 넷(카드 찾기, 반대 예 찾기, 순서 맞추기, 카드 찾기 · 한 걸음 더). 문제는 `content/games.json` |
 | `/dance/묶음이름` | 워드댄싱 다섯 묶음(build, close, first, second, third). 누르거나 끌어서 옮김. 문제는 `content/dance.json` |
-| `/embed/play/놀이이름`, `/embed/dance/묶음이름` | 머리와 메뉴가 없는 놀이·워드댄싱 화면 |
+| `/ladder/build`, `/ladder/close` | 한 칸씩 쓰기(사다리). 모양·따져 보기는 `src/lib/ladder.ts`, 주제와 예시는 `content/ladder.json` |
+| `/code` | 생각코딩(옛 화면을 그대로 옮긴 `public/code-app/`) |
+| `/embed/play/…`, `/embed/dance/…`, `/embed/ladder/…` | 머리와 메뉴가 없는 화면 |
 | `/map` | 전체 지도. 옛 앱의 기능이 어느 자리로 갔는지 보는 표(저자용) |
 
 '옛 화면으로 열림'이라고 적힌 기능은 아직 옮기지 않아 옛 앱의 그 자리가 새 창으로 열립니다. 하나씩 이 앱 안으로 옮깁니다.
