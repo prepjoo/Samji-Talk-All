@@ -158,3 +158,4 @@ button.quiet { background: transparent; color: var(--navy); border: 1px solid va
 
 .small { font-size: 0.88rem; color: var(--soft); }
 .embed h1 { font-size: 1.3rem; }
+.wideembed { max-width: 1040px; }

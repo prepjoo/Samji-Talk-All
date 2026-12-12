@@ -4,8 +4,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BANNED = ['삼톡', '삼지 토크', '삼지 코드', '태극 체크', '태극 토크', '체크태극', '세 틀', '저울', '말뭉치', '글 뭉치', '파워넘버', '1234', 'AHWA', '卍', '나비 구조', '들머리', '용마루'];
-// '틀'은 '틀리다'와 겹치므로 따로 봅니다.
-const FRAME = /틀(?![리렸린릴림])/;
+// '틀'은 '틀리다', '이틀'과 겹치므로 따로 봅니다.
+const FRAME = /(?<!이)틀(?![리렸린릴림])/; // '이틀'(두 날)은 뺍니다
 
 const root = new URL('..', import.meta.url).pathname;
 const files = [];
@@ -16,7 +16,7 @@ const files = [];
     else if (/\.(tsx?|json|css)$/.test(name)) files.push(p);
   }
 })(join(root, 'src'));
-files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'));
+files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'), join(root, 'content', 'dance.json'));
 
 let bad = 0;
 const report = (where, word, line) => {
@@ -42,6 +42,16 @@ const EARLY = ['start', 's1', 's2', 's2a', 's2b', 's2c'];
 const NAMES = /프렙|아하|크립|PREP|AWHA|CRIB|균형체크/;
 for (const s of data.stages) if (EARLY.includes(s.id) && NAMES.test(`${s.title} ${s.lead}`)) report(`단계 ${s.id}`, '이름이 먼저 나옴', s.title);
 for (const f of data.features) if (EARLY.includes(f.stage) && NAMES.test(`${f.name} ${f.what}`)) report(`기능 ${f.id}`, '이름이 먼저 나옴', f.name);
+
+// 워드댄싱과 놀이는 1·2단계 화면이라 세 코드의 이름이 나오면 안 됩니다. ('좋아하는'의 '아하'는 빼고 봅니다)
+const EARLY_NAMES = /프렙|크립|PREP|AWHA|CRIB|균형체크|(?<![가-힣])아하/;
+for (const name of ['dance.json', 'games.json']) {
+  readFileSync(join(root, 'content', name), 'utf8')
+    .split('\n')
+    .forEach((line, i) => {
+      if (EARLY_NAMES.test(line)) report(`${name}:${i + 1}`, '이름이 먼저 나옴', line);
+    });
+}
 
 // 대장의 짜임 검사
 const ids = new Set();

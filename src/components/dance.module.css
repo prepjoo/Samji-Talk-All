@@ -1,0 +1,65 @@
+/* 워드댄싱 판 */
+.root { max-width: 1040px; }
+.pickers { display: grid; gap: 10px; margin-top: 6px; }
+.segs { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg { background: transparent; color: var(--soft); border: 1.5px solid var(--line); padding: 7px 16px; font-weight: 600; font-size: 0.93rem; }
+.seg[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.steps { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.step { display: grid; gap: 1px; text-align: left; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 14px; font-weight: 400; justify-self: stretch; }
+.step b { font-size: 0.82rem; color: var(--navy); }
+.step span { font-weight: 600; font-size: 0.95rem; }
+.step em { font-style: normal; font-size: 0.8rem; color: var(--soft); }
+.step[aria-pressed='true'] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+
+.board { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 3vw, 22px); }
+.board.dragging { user-select: none; cursor: grabbing; }
+.head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sub { margin: 0 auto 0 0; color: var(--navy); font-weight: 700; font-size: 0.88rem; }
+.count { color: var(--soft); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.topic { margin: 6px 0 2px; font-size: 1.25rem; }
+.desc { margin: 0; color: var(--soft); }
+
+.table { margin-top: 14px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+@media (max-width: 760px) { .table { grid-template-columns: 1fr; } }
+
+.pool { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--bg); border: 1.5px dashed transparent; min-height: 120px; align-content: start; }
+.pool.over { border-color: var(--navy); }
+.poolName { margin: 0; font-weight: 700; font-size: 0.9rem; }
+.poolName span { display: block; font-weight: 400; color: var(--soft); font-size: 0.82rem; }
+.soft { margin: 0; color: var(--soft); font-size: 0.9rem; }
+
+.card { display: flex; align-items: stretch; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.card.lifted, .slot.lifted { opacity: 0.35; }
+.grip { display: grid; place-items: center; flex: 0 0 34px; color: var(--soft); font-size: 1.1rem; cursor: grab; touch-action: none; user-select: none; background: #f1f3f7; }
+.cardText { flex: 1; min-height: 48px; text-align: left; background: transparent; color: var(--ink); border-radius: 0; padding: 10px 12px; font-weight: 600; font-size: 1.02rem; line-height: 1.45; cursor: grab; justify-self: stretch; }
+.cardText:hover { background: var(--bg); }
+
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slot { display: flex; align-items: stretch; border-radius: 10px; border: 1.5px dashed #c3c9d4; overflow: hidden; background: var(--paper); }
+.slot.indent { margin-left: clamp(16px, 5vw, 36px); }
+.slotBtn { flex: 1; display: grid; gap: 3px; text-align: left; background: transparent; color: var(--ink); border-radius: 0; padding: 9px 12px; min-height: 58px; font-weight: 400; justify-self: stretch; }
+.slotBtn:disabled { opacity: 1; cursor: default; }
+.tile { font-size: 0.86rem; color: var(--soft); }
+.tile b { color: var(--ink); }
+.slotText { color: #9aa2b1; font-size: 0.98rem; line-height: 1.45; }
+.filled { border-style: solid; border-color: var(--ink); }
+.filled .slotText { color: var(--ink); font-weight: 600; font-size: 1.02rem; }
+.filled .slotBtn { cursor: grab; }
+.active { border-color: var(--navy); border-style: solid; box-shadow: 0 0 0 3px #c9d6f5; }
+.over { border-color: var(--navy); border-style: solid; background: #eef3fd; }
+.locked.c1 { background: #fbe9e7; border-color: transparent; }
+.locked.c2 { background: #e6effb; border-color: transparent; }
+.locked.c3 { background: #e6f3e7; border-color: transparent; }
+.mark { font-size: 0.8rem; font-weight: 700; color: #1b5e20; }
+
+.msg { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: var(--bg); font-size: 0.96rem; min-height: 3em; }
+.msg p { margin: 0; }
+.msg ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.msg li { display: grid; gap: 2px; }
+.quote { font-weight: 700; }
+.foot { margin-top: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.quiet { background: transparent; color: var(--navy); border: 1px solid var(--line); font-weight: 600; }
+.note { margin-top: 12px; font-size: 0.88rem; color: var(--soft); }
+
+/* 끌려가는 카드 */
+.ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -60%) rotate(-1.5deg); max-width: 92vw; background: var(--paper); border: 2px solid var(--navy); border-radius: 10px; padding: 10px 12px; font-weight: 600; line-height: 1.45; box-shadow: 0 10px 24px rgba(20, 30, 60, 0.25); }
