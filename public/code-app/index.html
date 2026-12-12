@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생각코딩 · 삼지토크 통합앱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=20261213a">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#FFD84A">
+
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+<nav class="allbar" aria-label="통합앱으로"><a href="/">← 삼지토크 통합앱 · 배우는 길</a><a href="/dance/first">워드댄싱</a></nav>
+
+<div id="home">
+  <header class="hero">
+    <div class="hin">
+      <div class="htext">
+        <h1 class="logo">생각코딩</h1>
+        <p class="hlead">문장 블록을 이어 붙여 생각을 코딩해요. 잘 조립한 글은 AI가 원하는 앱을 만들 수 있게 하는 설계도가 돼요.</p>
+        <ol class="hsteps" aria-label="하는 순서">
+          <li><b>1</b>영역 고르기</li>
+          <li><b>2</b>블록 고르기</li>
+          <li><b>3</b>조립하고 버그확인</li>
+        </ol>
+      </div>
+      <div class="hpic"><svg class="belt" viewBox="0 0 520 320" role="img" aria-label="문장 블록 네 개가 이어져 휴대폰 속 앱이 되는 그림">
+  <defs>
+    <path id="bk" d="M0 10a10 10 0 0 1 10-10h18v6h26v-6h146a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H54v6H28v-6H10A10 10 0 0 1 0 36z"/>
+  </defs>
+  <g class="ride">
+    <g transform="translate(18 40)">
+      <use href="#bk" y="6" fill="#1A1F36" opacity=".18"/>
+      <use href="#bk" fill="#fff"/><rect x="18" y="17" width="96" height="10" rx="5" fill="#1A1F36" opacity=".8"/><rect x="122" y="17" width="54" height="10" rx="5" fill="#1A1F36" opacity=".25"/>
+    </g>
+    <g transform="translate(18 98)">
+      <use href="#bk" y="6" fill="#1A1F36" opacity=".18"/>
+      <use href="#bk" fill="#fff"/><rect x="18" y="17" width="70" height="10" rx="5" fill="#2F6FDB"/><rect x="96" y="17" width="90" height="10" rx="5" fill="#1A1F36" opacity=".25"/>
+    </g>
+    <g transform="translate(18 156)">
+      <use href="#bk" y="6" fill="#1A1F36" opacity=".18"/>
+      <use href="#bk" fill="#fff"/><rect x="18" y="17" width="110" height="10" rx="5" fill="#12936A"/><rect x="136" y="17" width="44" height="10" rx="5" fill="#1A1F36" opacity=".25"/>
+    </g>
+    <g transform="translate(18 214)">
+      <use href="#bk" y="6" fill="#1A1F36" opacity=".18"/>
+      <use href="#bk" fill="#fff"/><rect x="18" y="17" width="84" height="10" rx="5" fill="#1A1F36" opacity=".8"/><rect x="110" y="17" width="64" height="10" rx="5" fill="#1A1F36" opacity=".25"/>
+    </g>
+  </g>
+  <path d="M244 160c30 0 34-40 74-40" fill="none" stroke="#1A1F36" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M312 112l12 8-12 8" fill="none" stroke="#1A1F36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(340 16)">
+    <rect x="6" y="10" width="152" height="296" rx="30" fill="#1A1F36" opacity=".18"/>
+    <rect width="152" height="296" rx="30" fill="#1A1F36"/>
+    <rect x="9" y="9" width="134" height="278" rx="22" fill="#fff"/>
+    <rect x="56" y="17" width="40" height="8" rx="4" fill="#1A1F36"/>
+    <text x="76" y="70" text-anchor="middle" font-family="Jua, sans-serif" font-size="19" fill="#1A1F36">간식 뽑기</text>
+    <rect x="24" y="96" width="104" height="46" rx="23" fill="#FFF4C2"/>
+    <circle cx="46" cy="119" r="15" fill="#FFD84A"/>
+    <text x="92" y="125" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#1A1F36">바나나</text>
+    <rect x="26" y="178" width="100" height="56" rx="28" fill="#2E7D32"/>
+    <text x="76" y="213" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#fff">뽑기!</text>
+    <circle cx="112" cy="256" r="20" fill="none" stroke="#2E7D32" stroke-width="3"/>
+    <text x="112" y="261" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#2E7D32">완성</text>
+  </g>
+  <g fill="#fff"><path d="M300 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M318 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+</svg></div>
+    </div>
+  </header>
+  <section class="hsec">
+    <h2>무엇에 쓰는 앱을 만들어 볼까요?</h2>
+    <div class="acards" id="chips" aria-label="생각 코딩 영역"></div>
+  </section>
+  <section class="hsec">
+    <h2 id="whtitle"></h2>
+    <p class="whlead">첫째 창고에서 시작해요. 창고 하나의 블록 4개를 모두 완성하면 다음 창고 문이 열려요.</p>
+    <div class="whgrid" id="whs"></div>
+  </section>
+</div>
+
+<div id="shop" hidden>
+  <div class="wrap">
+    <div class="titlerow">
+      <h1 class="plate">생각코딩</h1>
+      <button class="homebtn" id="back" type="button" aria-label="처음 화면으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></button>
+    </div>
+    <div class="wh" id="shophead"></div>
+  </div>
+
+  <nav class="mtabs" id="mtabs" aria-label="화면 고르기">
+    <button type="button" data-pane="tray" class="on">블록 상자</button>
+    <button type="button" data-pane="bench">조립 캔버스 <b id="mtc">0/4</b></button>
+    <button type="button" data-pane="stage">AI가 만든 앱<i id="mdot" hidden></i></button>
+  </nav>
+  <div class="mtoast" id="mtoast" role="status" aria-live="polite"></div>
+  <button type="button" class="mini-cv" id="minicv" hidden aria-label="조립 캔버스 미리보기, 누르면 조립 캔버스로 가요"></button>
+  <main class="work" id="work" data-pane="tray">
+    <section class="tray">
+      <h2>블록 상자</h2>
+      <p class="hint">블록을 조립 캔버스로 끌어 옮기거나 누르면, 누른 순서대로 조립돼요. 비슷해 보이는 함정 문장이 섞여 있으니 잘 골라 보세요.</p>
+      <div id="tray"></div>
+      <div class="rule" id="rule"></div>
+    </section>
+
+    <section class="bench">
+      <div class="dock" id="dock">
+        <div class="hat">조립 캔버스</div>
+        <div id="stack"></div>
+        <div class="dacts">
+          <button class="sbtn y" id="run" type="button">버그확인</button>
+          <button class="sbtn g" id="reset" type="button">다시하기</button>
+        </div>
+      </div>
+      <p id="msg" aria-live="polite"></p>
+      <div class="pbox">
+        <div class="phat">조립된 글</div>
+        <p class="pnote">버그확인을 누르면 문장에 밑줄이 생겨요. 실선은 제자리에 맞게 놓인 문장, 빨간 점선은 고쳐야 할 문장이에요.</p>
+        <p id="para"></p>
+        <div class="dacts"><button class="sbtn g" id="copy" type="button">글 복사하기</button></div>
+      </div>
+      <div class="bugbox">
+        <h3>버그 알림</h3>
+        <ul class="bugs" id="bugs"></ul>
+      </div>
+      <div id="clear"></div>
+    </section>
+
+    <section class="stage" id="stage">
+      <div class="wrapS">
+        <h2 class="sh">AI가 만든 앱</h2>
+        <div class="inner">
+          <p class="anote">조립한 글을 AI에게 주면 이런 앱이 만들어져요. 버그가 있으면 앱도 엉뚱하게 나와요.</p>
+          <div class="phone" id="phone"></div>
+          <ul class="talk" id="talk"></ul>
+          <div hidden><div id="score"></div><div id="segs"></div><ul id="log"></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="mbar" id="mbar"><button type="button" class="cnt" id="mcount"></button><button type="button" class="sec" id="mreset">다시하기</button><button type="button" id="mrun">버그확인</button></div>
+</div>
+<p class="foot">'AI가 만든 앱' 화면은 정해진 규칙으로 보여 주는 예시이며, 실제 AI를 부르지 않습니다. 완성 표시는 이 기기의 브라우저에만 저장됩니다.</p>
+
+<script src="data.js?v=20261213a"></script>
+<script src="app.js?v=20261213a"></script>
+</body>
+</html>
