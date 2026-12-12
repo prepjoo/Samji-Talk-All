@@ -27,6 +27,9 @@ export default function Dance({ id }: { id: DanceId }) {
 
   const isBuild = id === 'build' || id === 'close';
   const boards = useMemo(() => (isBuild ? buildBoards(stepKey, level) : fourBoards(id as 'first' | 'second' | 'third')), [id, isBuild, stepKey, level]);
+  // 네 칸 판은 문제 묶음이 둘입니다: 어린이 문제, 생활과 일 문제
+  const lifeAt = boards.findIndex((b) => b.id.startsWith('life-'));
+  const inLife = lifeAt >= 0 && idx % boards.length >= lifeAt;
   const board = boards[idx % boards.length];
   const doneCount = (list: { id: string }[]) => list.filter((b) => done.includes(b.id)).length;
 
@@ -85,6 +88,12 @@ export default function Dance({ id }: { id: DanceId }) {
         </div>
       )}
 
+      {lifeAt > 0 && (
+        <div className={s.sets} role="group" aria-label="문제 묶음">
+          <button type="button" aria-pressed={!inLife} onClick={() => setIdx(0)}>어린이 문제 {lifeAt}</button>
+          <button type="button" aria-pressed={inLife} onClick={() => setIdx(lifeAt)}>생활과 일 문제 {boards.length - lifeAt}</button>
+        </div>
+      )}
       <DanceBoard
         key={board.id}
         board={board}

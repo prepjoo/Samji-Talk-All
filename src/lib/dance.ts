@@ -1,4 +1,5 @@
 import data from '../../content/dance.json';
+import speak from '../../content/speak.json';
 
 // 워드댄싱의 판 하나. 칸(slots)과 문장 카드(cards)로 이루어집니다.
 export type Slot = { role: string; num: number; label: string; parent?: number };
@@ -70,7 +71,7 @@ export function fourBoards(kind: 'first' | 'second' | 'third'): Board[] {
   const f = FOUR[kind];
   const slots: Slot[] = f.labels.map((label, i) => ({ role: `c${i}`, num: f.nums[i], label }));
   const what = Object.fromEntries(f.labels.map((label, i) => [`c${i}`, `'${label}' 칸에 놓는 문장이에요.`]));
-  return data.four[kind].map((q) => ({
+  const base: Board[] = data.four[kind].map((q) => ({
     id: q.id,
     title: q.sit,
     sub: '맞는 문장 넷을 골라 놓기',
@@ -83,4 +84,26 @@ export function fourBoards(kind: 'first' | 'second' | 'third'): Board[] {
     }),
     what,
   }));
+  return [...base, ...lifeBoards(kind, slots, what)];
+}
+
+// 생활과 일 문제(옛 박람회판의 워드댄싱). 30초 말하기의 M 질문 열여덟 개에서 예시 답 네 문장과 '피할 말' 하나로 판을 만듭니다.
+// 질문과 문장은 content/speak.json 한 곳에 있어, 거기를 고치면 여기도 함께 바뀝니다.
+const LIFE_FRAME = { first: 'P', second: 'A', third: 'C' } as const;
+type LifeQ = { id: string; frame: string; who: string; text: string; example: string[]; trap: string; trapWhy: string };
+function lifeBoards(kind: 'first' | 'second' | 'third', slots: Slot[], what: Record<string, string>): Board[] {
+  return (speak.questions2 as LifeQ[])
+    .filter((q) => q.id.startsWith('M-') && q.frame === LIFE_FRAME[kind])
+    .map((q) => ({
+      id: `life-${q.id}`,
+      title: q.text,
+      sub: '생활과 일 문제 · 맞는 문장 넷을 골라 놓기',
+      desc: `듣는 사람: ${q.who}. 문장 하나는 어느 칸에도 맞지 않습니다.`,
+      slots,
+      cards: [
+        ...q.example.map((text, i) => ({ id: `r${i}`, text, role: `c${i}` })),
+        { id: 'tx', text: q.trap, role: 'x', trap: true, why: q.trapWhy },
+      ],
+      what,
+    }));
 }

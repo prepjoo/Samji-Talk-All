@@ -63,3 +63,7 @@
 
 /* 끌려가는 카드 */
 .ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -60%) rotate(-1.5deg); max-width: 92vw; background: var(--paper); border: 2px solid var(--navy); border-radius: 10px; padding: 10px 12px; font-weight: 600; line-height: 1.45; box-shadow: 0 10px 24px rgba(20, 30, 60, 0.25); }
+
+.sets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.sets button { background: transparent; color: var(--soft); border: 1.5px solid var(--line); padding: 7px 14px; font-weight: 600; }
+.sets button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
