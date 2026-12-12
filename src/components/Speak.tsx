@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import data from '../../content/speak.json';
+import { loadCards, toCells, type ExpCard } from '../lib/expcard';
 import s from './speak.module.css';
 
 // 30초 말하기(3단계). 질문 고르기 → 네 칸 짜기 → 준비 10초 → 말하기 30초 → 다시 듣기 → 균형체크 → 꼬리질문.
@@ -71,6 +72,8 @@ export default function Speak() {
   const [micNote, setMicNote] = useState('');
   const [recUrl, setRecUrl] = useState('');
   const [checked, setChecked] = useState(false);
+  const [cards, setCards] = useState<ExpCard[]>([]);
+  const [cardId, setCardId] = useState('');
   const stream = useRef<MediaStream | null>(null);
   const rec = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
@@ -90,6 +93,19 @@ export default function Speak() {
       setSetId(SETS.find((st) => st.list.includes(hit))!.id);
       setFrameId(hit.frame);
       setQid(hit.id);
+    }
+    // 경험카드에서 오면(/speak?card=…&code=P) 그 카드를 골라 둡니다
+    const list = loadCards();
+    setCards(list);
+    const p = new URLSearchParams(window.location.search);
+    const card = list.find((c) => c.id === p.get('card'));
+    if (card) {
+      setCardId(card.id);
+      const code = p.get('code');
+      if (!hit && (code === 'P' || code === 'A' || code === 'C')) {
+        setFrameId(code);
+        setQid(QUESTIONS.find((x) => x.frame === code)!.id);
+      }
     }
   }, []);
 
@@ -123,6 +139,15 @@ export default function Speak() {
   function pickSet(id: string) {
     setSetId(id);
     setQid(SETS.find((x) => x.id === id)!.list.find((x) => x.frame === frameId)!.id);
+  }
+  // 고른 경험카드의 글을 지금 코드의 네 칸에 넣습니다. 이미 쓴 칸은 건드리지 않습니다.
+  function fillFromCard() {
+    const card = cards.find((c) => c.id === cardId);
+    if (!card) return;
+    const from = toCells(card, frameId);
+    const next = cells.map((c, i) => (c.trim() ? c : from[i]));
+    setCells(next);
+    save({ cells: next });
   }
   function write(i: number, text: string) {
     const next = cells.slice();
@@ -233,6 +258,23 @@ export default function Speak() {
       <section className={s.panel}>
         <h2>네 칸 짜기</h2>
         <p className={s.soft}>칸마다 한 문장. 네 문장이면 30초쯤입니다. 짜지 않고 바로 말해도 됩니다.</p>
+        {cards.length > 0 ? (
+          <p className={s.soft}>
+            <label>
+              경험카드에서 꺼내기{' '}
+              <select value={cardId} onChange={(e) => setCardId(e.target.value)}>
+                <option value="">고르기</option>
+                {cards.map((c) => (
+                  <option key={c.id} value={c.id}>{c.title || '제목 없음'}</option>
+                ))}
+              </select>
+            </label>{' '}
+            {cardId && <button type="button" className={s.quiet} onClick={fillFromCard}>빈 칸에 넣기</button>}{' '}
+            {cardId && <span>카드의 글 그대로 들어갑니다. 말하듯이 고쳐 쓰세요.</span>}
+          </p>
+        ) : (
+          <p className={s.soft}><a href="/expcard">경험카드</a>를 써 두면 여기서 꺼내 쓸 수 있습니다.</p>
+        )}
         <div className={s.cells}>
           {frame.cells.map((c, i) => (
             <label key={i} className={`${s.cell} ${s[`c${c.no}`]}`}>
