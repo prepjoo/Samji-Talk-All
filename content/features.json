@@ -116,9 +116,9 @@
     {"id":"book","stage":"adult","name":"책 쪽 번호로 가기","what":"책의 쪽 번호를 넣으면 그 방의 그 걸음으로","from":["f3b"],"old":"책 쪽 번호","status":"moved","path":"/rooms-app/index.html#/book"},
     {"id":"edit","stage":"adult","name":"화면에서 글 고치기","what":"화면의 글자를 눌러 고치고 '고친 내용 복사'로 모으기(저자용)","from":["f3b"],"old":"?편집","status":"moved","path":"/rooms-app/index.html?편집"},
     {"id":"legal","stage":"adult","name":"약관과 개인정보","what":"이용약관, 개인정보 처리 안내","from":["saeng"],"old":"약관, 개인정보","app":"saeng","url":"/privacy","status":"linked","note":"통합앱 것으로 다시 써야 함. 법률 검토 필요"},
-    {"id":"booth","stage":"event","name":"박람회 모드","what":"부스 태블릿용. 체험자 구분 → 질문 번호 → 코드 고르기 → 30초 → 결과 QR. 60초 손대지 않으면 처음으로","from":["expo"],"old":"박람회 모드","app":"expo","url":"/?booth=1","status":"linked","note":"옮길 때 '채운 저울 n/5'를 세 쌍의 있다/비어 있다로"},
-    {"id":"booth-result","stage":"event","name":"결과 QR과 결과 그림","what":"휴대폰에서 결과 화면을 열고 그림으로 저장. 답 문장은 담기지 않음","from":["expo"],"old":"결과 화면","app":"expo","url":"/","status":"linked"},
-    {"id":"booth-stats","stage":"event","name":"부스 통계","what":"체험 수와 고른 코드 수를 태블릿 안에 모아 CSV로 내려받기","from":["expo"],"old":"부스 통계","app":"expo","url":"/?booth=1","status":"linked"},
+    {"id":"booth","stage":"event","name":"박람회 모드","what":"부스 태블릿용. 누구인지 → 질문 공 번호 → 코드 고르기 → 30초 → 균형체크 → 결과 QR. 60초 손대지 않으면 처음으로","from":["expo"],"old":"박람회 모드","status":"moved","note":"새 30초 말하기 위에 다시 지음. 옛 \"채운 저울 n/5\" 대신 그 코드의 균형체크 한 쌍을 있다 / 비어 있다로. 스태프가 답을 받아 적던 칸과 오프라인 동작은 아직 없음","path":"/booth"},
+    {"id":"booth-result","stage":"event","name":"결과 QR과 결과 그림","what":"부스의 QR을 휴대폰으로 찍으면 결과 화면이 열리고 결과 그림(1080×1920)을 저장. 답 문장은 담기지 않음","from":["expo"],"old":"결과 화면","status":"moved","path":"/booth/result?r=M-09.P.11"},
+    {"id":"booth-stats","stage":"event","name":"부스 통계","what":"체험 수, 고른 코드, 두 쪽이 다 있던 수, 학생·선생님·일반 수, 다시 하기 수를 태블릿 안에 모아 CSV로 내려받기","from":["expo"],"old":"부스 통계","status":"moved","path":"/booth","note":"박람회 모드 첫 화면의 제목을 빠르게 다섯 번 누르면 열림(옛 앱과 같음)"},
     {"id":"card-qr","stage":"event","name":"카드 QR로 질문 열기","what":"질문 카드의 QR을 찍으면 그 질문의 화면이 바로 열림","from":["expo","univ","f3b","jong","rooms"],"old":"?q=, ?s=, ?f=","status":"planned","note":"30초 말하기는 /speak?q=M-07 꼴로 열림(새 주소). 이미 인쇄된 QR의 옛 주소(?q=, ?s=, ?f=)를 새 자리로 넘기는 일은 남음"}
   ]
 }
