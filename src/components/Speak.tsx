@@ -14,7 +14,40 @@ type Answer = { qid: string; frame: FrameId; cells: string[]; sides: boolean[]; 
 const KEY = 'samji-all:speak-answers';
 const FRAMES = data.frames as { id: FrameId; name: string; code: number[]; when: string; heart: string; cells: { no: number; name: string; q: string; lead: string; avoid: string }[] }[];
 const CHECKS = data.checks as Record<FrameId, { name: string; sides: { name: string; what: string }[]; ask: string }>;
-const QUESTIONS = data.questions as { id: string; frame: FrameId; text: string; hint: string }[];
+type Q = { id: string; frame: FrameId; text: string; hint?: string; area?: string; who?: string; example?: string[]; trap?: string; trapWhy?: string };
+// 질문 묶음 둘: 면접 질문 스물네 개와, 생활과 일의 질문 서른여섯 개(예시 답 포함)
+const SETS: { id: string; name: string; list: Q[] }[] = [
+  { id: 'job', name: '면접 질문 24', list: data.questions as Q[] },
+  { id: 'life', name: '생활과 일 질문 36', list: data.questions2 as Q[] },
+];
+const QUESTIONS: Q[] = SETS.flatMap((x) => x.list);
+const AREAS = data.areas as Record<string, string>;
+const ORD = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째', '열한째', '열두째'];
+
+// 쓴 네 칸에서 낱말을 보고 찾아본 것. AI가 아니라 규칙이라 맞지 않을 수 있습니다. 점수는 없습니다.
+const NUM_RX = /\d|(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s?(배|명|건|개|곳|번|달|시간|주|가지)|절반/;
+const VAGUE_RX = /(많이|굉장히|매우|정말|열심히|최선|성실|것 같|아마|다양한)/;
+const WHEN_RX = /(오늘|내일|이번|다음|까지|부터|\d+\s?(시|일|월|주))/;
+function lookAt(frame: FrameId, c: string[]): string[] {
+  const has = (i: number) => c[i].trim().length > 1;
+  const notes: string[] = [];
+  if (!c.some((x) => x.trim())) return notes;
+  if (frame === 'P') {
+    if (!has(0) || !has(1)) notes.push('생각 쪽: 주장이나 근거 칸이 비어 있어요.');
+    if (!has(2)) notes.push('사실 쪽: 증명 칸이 비어 있어요.');
+    else if (!NUM_RX.test(c[2])) notes.push('사실 쪽: 증명 칸에 숫자나 센 것이 보이지 않아요. 누구나 확인할 수 있는 말인가요?');
+    if (has(2) && VAGUE_RX.test(c[2])) notes.push("사실 쪽: 증명 칸에 '많이, 열심히, ~것 같다' 같은 말이 섞여 있어요.");
+  } else if (frame === 'A') {
+    if (!has(1) || !has(2)) notes.push('이해 쪽: 이유와 방법이 둘 다 있어야 해요.');
+    if (!has(0) || !has(3)) notes.push('행동 쪽: 행동이나 다시 행동 칸이 비어 있어요.');
+    else if (!WHEN_RX.test(c[3])) notes.push("행동 쪽: 마지막 칸에 '언제, 무엇부터'가 보이지 않아요.");
+  } else {
+    if (!has(1)) notes.push('손실 쪽: 손실 칸이 비어 있어요.');
+    else if (!NUM_RX.test(c[0] + c[1])) notes.push('손실 쪽: 문제 상황과 손실에 센 것이 보이지 않아요. 부풀리지 않았나요?');
+    if (!has(3)) notes.push('이익 쪽: 이익 칸이 비어 있어요.');
+  }
+  return notes;
+}
 
 function loadAll(): Record<string, Answer> {
   try {
@@ -26,7 +59,9 @@ function loadAll(): Record<string, Answer> {
 
 export default function Speak() {
   const [frameId, setFrameId] = useState<FrameId>('P');
+  const [setId, setSetId] = useState('job');
   const [qid, setQid] = useState(QUESTIONS[0].id);
+  const [showEx, setShowEx] = useState(false);
   const [all, setAll] = useState<Record<string, Answer>>({});
   const [cells, setCells] = useState<string[]>(['', '', '', '']);
   const [sides, setSides] = useState<boolean[]>([false, false]);
@@ -42,10 +77,21 @@ export default function Speak() {
 
   const frame = FRAMES.find((f) => f.id === frameId)!;
   const check = CHECKS[frameId];
-  const list = useMemo(() => QUESTIONS.filter((q) => q.frame === frameId), [frameId]);
+  const pool = SETS.find((x) => x.id === setId)!.list;
+  const list = useMemo(() => pool.filter((q) => q.frame === frameId), [pool, frameId]);
   const q = QUESTIONS.find((x) => x.id === qid)!;
 
-  useEffect(() => setAll(loadAll()), []);
+  useEffect(() => {
+    setAll(loadAll());
+    // 질문 카드의 QR로 오면(/speak?q=M-07) 그 질문을 바로 엽니다
+    const want = new URLSearchParams(window.location.search).get('q');
+    const hit = want && QUESTIONS.find((x) => x.id === want);
+    if (hit) {
+      setSetId(SETS.find((st) => st.list.includes(hit))!.id);
+      setFrameId(hit.frame);
+      setQid(hit.id);
+    }
+  }, []);
 
   // 질문이 바뀌면 그 질문의 지난 답안을 불러옵니다
   useEffect(() => {
@@ -53,6 +99,7 @@ export default function Speak() {
     setCells(a ? a.cells : ['', '', '', '']);
     setSides(a ? a.sides : [false, false]);
     setChecked(false);
+    setShowEx(false);
     stopAll();
     setPhase('idle');
     setRecUrl('');
@@ -71,7 +118,11 @@ export default function Speak() {
   }
   function pickFrame(id: FrameId) {
     setFrameId(id);
-    setQid(QUESTIONS.find((x) => x.frame === id)!.id);
+    setQid(pool.find((x) => x.frame === id)!.id);
+  }
+  function pickSet(id: string) {
+    setSetId(id);
+    setQid(SETS.find((x) => x.id === id)!.list.find((x) => x.frame === frameId)!.id);
   }
   function write(i: number, text: string) {
     const next = cells.slice();
@@ -145,6 +196,11 @@ export default function Speak() {
     <div className={s.root}>
       <section className={s.panel}>
         <h2>질문 고르기</h2>
+        <div className={s.sets} role="group" aria-label="질문 묶음 고르기">
+          {SETS.map((x) => (
+            <button key={x.id} type="button" className={s.set} aria-pressed={setId === x.id} onClick={() => pickSet(x.id)}>{x.name}</button>
+          ))}
+        </div>
         <div className={s.frames} role="group" aria-label="코드 고르기">
           {FRAMES.map((f) => (
             <button key={f.id} type="button" className={s.frame} aria-pressed={frameId === f.id} onClick={() => pickFrame(f.id)}>
@@ -161,14 +217,17 @@ export default function Speak() {
           <select value={qid} onChange={(e) => setQid(e.target.value)}>
             {list.map((x, i) => (
               <option key={x.id} value={x.id}>
-                {['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째', '열한째', '열두째'][i]} · {x.text}
+                {ORD[i]} · {x.area ? `[${AREAS[x.area]}] ` : ''}{x.text}
                 {all[x.id]?.times ? ` (${all[x.id].times}번 말함)` : ''}
               </option>
             ))}
           </select>
         </label>
         <p className={s.q}>{q.text}</p>
-        <p className={s.soft}>떠올릴 것: {q.hint} · 듣는 사람의 속마음: &ldquo;{frame.heart}&rdquo;</p>
+        <p className={s.soft}>
+          {q.hint ? `떠올릴 것: ${q.hint} · ` : ''}{q.who ? `듣는 사람: ${q.who} · ` : ''}듣는 사람의 속마음: &ldquo;{frame.heart}&rdquo;
+        </p>
+        {q.trap && <p className={s.soft}>이런 말은 피해요: &ldquo;{q.trap}&rdquo; {q.trapWhy}</p>}
       </section>
 
       <section className={s.panel}>
@@ -226,6 +285,12 @@ export default function Speak() {
               </label>
             ))}
           </div>
+          {lookAt(frameId, cells).length > 0 && (
+            <ul className={s.look}>
+              {lookAt(frameId, cells).map((n) => <li key={n}>{n}</li>)}
+              <li className={s.lookNote}>위는 내가 쓴 네 칸의 낱말을 보고 찾은 것입니다. 규칙이라 맞지 않을 수 있고, 표시는 내가 정합니다.</li>
+            </ul>
+          )}
           <button type="button" onClick={() => { setChecked(true); save({}); }}>살펴보기</button>
           {checked && (
             <p className={`${s.result} ${both ? s.has : s.none}`} aria-live="polite">
@@ -235,6 +300,21 @@ export default function Speak() {
                 <><b>비어 있다.</b> {empties.join('과 ')} 쪽이 비었습니다. 삼장법사가 묻습니다. &ldquo;{check.ask}&rdquo;</>
               )}
             </p>
+          )}
+        </section>
+      )}
+
+      {phase === 'done' && q.example && (
+        <section className={s.panel}>
+          <h2>예시 답 견주어 보기</h2>
+          <p className={s.soft}>내 말을 먼저 한 뒤에 봅니다. 예시의 인물과 숫자는 연습을 위해 지은 것입니다.</p>
+          <button type="button" className={s.quiet} aria-expanded={showEx} onClick={() => setShowEx(!showEx)}>{showEx ? '예시 답 닫기' : '예시 답 열기'}</button>
+          {showEx && (
+            <ol className={s.example}>
+              {q.example.map((line, i) => (
+                <li key={i}><span className={`n n${frame.cells[i].no}`}>{frame.cells[i].no}</span> <b>{frame.cells[i].name}</b> {line}</li>
+              ))}
+            </ol>
           )}
         </section>
       )}

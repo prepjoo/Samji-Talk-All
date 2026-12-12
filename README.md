@@ -14,7 +14,8 @@
 | `/play/놀이이름` | 놀이 넷(카드 찾기, 반대 예 찾기, 순서 맞추기, 카드 찾기 · 한 걸음 더). 문제는 `content/games.json` |
 | `/dance/묶음이름` | 워드댄싱 다섯 묶음(build, close, first, second, third). 누르거나 끌어서 옮김. 문제는 `content/dance.json` |
 | `/ladder/build`, `/ladder/close` | 한 칸씩 쓰기(사다리). 모양·따져 보기는 `src/lib/ladder.ts`, 주제와 예시는 `content/ladder.json` |
-| `/speak` | 30초 말하기(질문, 네 칸, 준비 10초, 30초 시계, 녹음, 균형체크, 꼬리질문). 자료는 `content/speak.json` |
+| `/aicheck` | AI 답 뜯어보기(예시 여섯 개, 내가 받은 답 붙여 넣기). 자료는 `content/aicheck.json` |
+| `/speak`, `/speak?q=M-07` | 30초 말하기(질문 묶음 둘: 면접 24, 생활과 일 36. 네 칸, 준비 10초, 30초 시계, 녹음, 균형체크, 꼬리질문). 자료는 `content/speak.json` |
 | `/rooms` | 창업자의 방(옛 창업자 사이트를 옮긴 `public/rooms-app/`). 방 29개, 다섯 걸음, 균형체크 연습, 내 기록, 서재, 부모·선생님, 책 쪽 번호. 책 QR은 `/rooms-app/index.html?f=방이름` |
 | `/code` | 생각코딩(옛 화면을 그대로 옮긴 `public/code-app/`) |
 | `/embed/play/…`, `/embed/dance/…`, `/embed/ladder/…` | 머리와 메뉴가 없는 화면 |

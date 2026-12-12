@@ -1,0 +1,27 @@
+/* AI 답 뜯어보기 */
+.root { max-width: 820px; display: grid; gap: 12px; }
+.modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.mode { background: transparent; color: var(--soft); border: 1.5px solid var(--line); padding: 7px 16px; font-weight: 600; font-size: 0.93rem; }
+.mode[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 3vw, 22px); }
+.count { margin: 0; color: var(--navy); font-weight: 700; font-size: 0.88rem; }
+.q { margin: 6px 0 0; font-weight: 700; font-size: 1.1rem; }
+.soft { margin: 6px 0 0; color: var(--soft); font-size: 0.9rem; }
+.list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.list li { padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1.5px solid transparent; }
+.list li.ok { border-color: var(--c3); background: #e6f3e7; }
+.list li.no { border-color: #e0a36a; background: #fff3e0; }
+.sentence { margin: 0 0 8px; font-weight: 600; font-size: 1.04rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); padding: 6px 12px; font-weight: 600; font-size: 0.9rem; }
+.tag[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tag.t1[aria-pressed='true'] { background: #fbe9e7; }
+.tag.t2[aria-pressed='true'] { background: #e6effb; }
+.tag.t3[aria-pressed='true'] { background: #e6f3e7; }
+.tag.t0[aria-pressed='true'] { background: #eeeeee; }
+.why { margin: 8px 0 0; font-size: 0.93rem; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.quiet { background: transparent; color: var(--navy); border: 1px solid var(--line); font-weight: 600; }
+.after { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #eef3fd; }
+.after p { margin: 0 0 6px; }
+.after ul { margin: 0 0 8px; padding-left: 1.2em; }
