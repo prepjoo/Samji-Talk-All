@@ -155,3 +155,6 @@ button.quiet { background: transparent; color: var(--navy); border: 1px solid va
 .say { display: flex; gap: 8px; align-items: end; }
 .say textarea { flex: 1; }
 @media (max-width: 520px) { .say { flex-direction: column; align-items: stretch; } .say button { justify-self: stretch; } }
+
+.small { font-size: 0.88rem; color: var(--soft); }
+.embed h1 { font-size: 1.3rem; }

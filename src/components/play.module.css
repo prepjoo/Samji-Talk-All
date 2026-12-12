@@ -1,0 +1,63 @@
+/* 놀이판. 옛 생각정리 교실의 놀이판을 통합앱의 색에 맞춰 옮겼습니다 */
+.root { max-width: 820px; }
+.board { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 3vw, 22px); color: var(--ink); }
+.boardHead { display: flex; align-items: center; gap: 12px; }
+.level { margin: 0 auto 0 0; color: var(--navy); font-weight: 700; font-size: 0.88rem; }
+.mini { background: transparent; color: var(--navy); border: 1px solid var(--line); padding: 6px 14px; font-weight: 600; font-size: 0.88rem; }
+.ask { margin: 8px 0 0; font-weight: 700; font-size: 1.08rem; }
+.ctx { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--bg); font-weight: 700; font-size: 1.15rem; line-height: 1.4; }
+
+.slots { margin-top: 16px; display: grid; gap: 8px; }
+.slot { min-height: 3.2em; border-radius: 10px; border: 1.5px dashed var(--line); padding: 8px 14px; display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 10px; align-items: center; }
+.lab { font-size: 0.88rem; font-weight: 700; color: var(--soft); }
+.txt { font-weight: 600; font-size: 1.08rem; line-height: 1.45; }
+.on { border-style: solid; border-color: transparent; }
+.on .lab { color: var(--ink); }
+.c1 { background: #fbe9e7; }
+.c2 { background: #e6effb; }
+.c3 { background: #e6f3e7; }
+
+.pool { margin-top: 16px; display: grid; gap: 8px; }
+.pics { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.cardbtn { min-height: 48px; text-align: left; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 1.08rem; line-height: 1.45; justify-self: stretch; }
+.cardbtn:hover { background: var(--bg); }
+.tag { display: block; margin-top: 4px; font-weight: 600; font-size: 0.85rem; line-height: 1.5; }
+.yes { border-color: var(--c3); background: #e6f3e7; }
+.yes .tag { color: #1b5e20; }
+.no { border-color: var(--line); color: var(--soft); }
+.no .tag { color: #a31515; }
+.pic { text-align: center; padding: 12px 6px; }
+.em { display: block; font-size: 2.6rem; line-height: 1.2; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.nm { display: block; font-weight: 600; font-size: 0.9rem; margin-top: 2px; }
+
+.msg { margin-top: 16px; min-height: 3.2em; padding: 10px 14px; border-radius: 10px; background: var(--bg); font-size: 0.97rem; }
+.foot { margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.count { margin-right: auto; color: var(--soft); font-variant-numeric: tabular-nums; }
+.go:disabled { background: transparent; color: var(--soft); border: 1px solid var(--line); }
+.after { margin-top: 16px; font-size: 0.92rem; color: var(--soft); }
+
+.rules { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 12px; background: var(--paper); font-size: 0.93rem; }
+.rules summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.rules ul { margin: 4px 0 8px; padding-left: 1.2em; display: grid; gap: 4px; }
+.rules p { margin: 0; color: var(--soft); }
+
+/* 큰 화면: 전자칠판이나 TV에 띄울 때 */
+.big { font-size: 1.4rem; overflow: auto; }
+.big .ask { font-size: 1.6rem; }
+.big .ctx, .big .txt, .big .cardbtn { font-size: 1.9rem; }
+.big .lab, .big .tag, .big .nm { font-size: 1.1rem; }
+.big .em { font-size: 4.2rem; }
+.big .pics { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.big .slot { grid-template-columns: 9em minmax(0, 1fr); }
+.big .msg { font-size: 1.4rem; }
+.board:fullscreen { border-radius: 0; padding: 40px 6vw; background: var(--paper); }
+
+@media (max-width: 520px) {
+  .slot { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shake { animation: shake 0.35s; }
+  .pop { animation: pop 0.3s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+  @keyframes pop { from { transform: scale(0.94); } to { transform: scale(1); } }
+}

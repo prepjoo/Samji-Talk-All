@@ -16,7 +16,7 @@ const files = [];
     else if (/\.(tsx?|json|css)$/.test(name)) files.push(p);
   }
 })(join(root, 'src'));
-files.push(join(root, 'content', 'ai-tools.ts'));
+files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'));
 
 let bad = 0;
 const report = (where, word, line) => {
