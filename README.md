@@ -14,6 +14,7 @@
 | `/play/놀이이름` | 놀이 넷(카드 찾기, 반대 예 찾기, 순서 맞추기, 카드 찾기 · 한 걸음 더). 문제는 `content/games.json` |
 | `/dance/묶음이름` | 워드댄싱 다섯 묶음(build, close, first, second, third). 누르거나 끌어서 옮김. 문제는 `content/dance.json` |
 | `/ladder/build`, `/ladder/close` | 한 칸씩 쓰기(사다리). 모양·따져 보기는 `src/lib/ladder.ts`, 주제와 예시는 `content/ladder.json` |
+| `/speak` | 30초 말하기(질문, 네 칸, 준비 10초, 30초 시계, 녹음, 균형체크, 꼬리질문). 자료는 `content/speak.json` |
 | `/code` | 생각코딩(옛 화면을 그대로 옮긴 `public/code-app/`) |
 | `/embed/play/…`, `/embed/dance/…`, `/embed/ladder/…` | 머리와 메뉴가 없는 화면 |
 | `/map` | 전체 지도. 옛 앱의 기능이 어느 자리로 갔는지 보는 표(저자용) |
