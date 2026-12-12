@@ -1,0 +1,27 @@
+.root { display: grid; gap: 16px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 3vw, 22px); display: grid; gap: 10px; }
+.panel h2 { font-size: 1.2rem; margin: 0; }
+.panel p { margin: 0; }
+.soft { margin: 0; color: var(--soft); font-size: 0.92rem; }
+.quiet { background: transparent; color: var(--navy); border: 1px solid var(--line); font-weight: 600; }
+.foot { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: 7px 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.tabs button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mods { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mods li { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.mods li > button { width: 100%; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; text-align: left; background: transparent; color: var(--ink); border: 0; padding: 12px 14px; font-weight: 400; }
+.openMod { border-color: var(--navy) !important; }
+.mods dl { margin: 0; padding: 0 14px 12px; display: grid; gap: 6px; }
+.mods dl > div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+.mods dt { font-weight: 700; color: var(--navy); }
+.mods dd { margin: 0; }
+.topic { font-weight: 700; }
+.rows { margin: 0; display: grid; gap: 8px; }
+.rows > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--bg); }
+.rows dt { font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rows dt em { font-style: normal; font-weight: 400; color: var(--soft); font-size: 0.88rem; }
+.rows dd { margin: 4px 0 0; }
+.after { border-style: dashed !important; }
+.weak { padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 1.1rem; font-weight: 600; }
+.answer { padding: 10px 14px; border-radius: 12px; background: #eef3fd; }
