@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import data from '../../content/speak.json';
 import { AI_PROMPT, AI_SAMPLE, FIELDS, Q_EXAMPLES, SAMPLES, VIEWS, emptyCard, loadCards, missing, parseCard, saveCards, toCells, type ExpCard, type FrameId } from '../lib/expcard';
+import { addLog } from '../lib/log';
 import s from './expcard.module.css';
 
 // 경험카드(3단계). 경험 하나를 여섯 칸에 적어 두고, 세 코드의 네 칸으로 꺼내 봅니다.
@@ -43,6 +44,7 @@ export default function ExpCardApp() {
     }
     const c = { ...draft, id: draft.id || `k${Date.now()}`, updatedAt: new Date().toISOString() };
     keep(cards.some((x) => x.id === c.id) ? cards.map((x) => (x.id === c.id ? c : x)) : [...cards, c]);
+    if (!draft.id) addLog('card', c.title || '제목 없음');
     setDraft(null);
     setOpen(c);
     setView('raw');

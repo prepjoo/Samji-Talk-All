@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import data from '../../content/speak.json';
 import { loadCards, toCells, type ExpCard } from '../lib/expcard';
+import { addLog } from '../lib/log';
 import s from './speak.module.css';
 
 // 30초 말하기(3단계). 질문 고르기 → 네 칸 짜기 → 준비 10초 → 말하기 30초 → 다시 듣기 → 균형체크 → 꼬리질문.
@@ -198,6 +199,7 @@ export default function Speak() {
     stopAll();
     setPhase('done');
     save({ times: (all[qid]?.times ?? 0) + 1 });
+    addLog('speak', q.text, frame.name);
   }
   useEffect(() => {
     if (phase !== 'prep' && phase !== 'talk') return;
@@ -333,7 +335,7 @@ export default function Speak() {
               <li className={s.lookNote}>위는 내가 쓴 네 칸의 낱말을 보고 찾은 것입니다. 규칙이라 맞지 않을 수 있고, 표시는 내가 정합니다.</li>
             </ul>
           )}
-          <button type="button" onClick={() => { setChecked(true); save({}); }}>살펴보기</button>
+          <button type="button" onClick={() => { setChecked(true); save({}); addLog('check', q.text, `${check.name}: ${sides[0] && sides[1] ? '있다' : '비어 있다'}`); }}>살펴보기</button>
           {checked && (
             <p className={`${s.result} ${both ? s.has : s.none}`} aria-live="polite">
               {both ? (

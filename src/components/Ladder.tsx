@@ -5,6 +5,7 @@ import {
   CELL, EXAMPLES, SHAPES, TOPICS, clearDraft, filled, loadDraft, newId, reviewLadder, saveDraft, saveRecord, weakestCell,
   type LadderId, type LadderRecord, type Shape,
 } from '../lib/ladder';
+import { addLog } from '../lib/log';
 import s from './ladder.module.css';
 
 // 한 칸씩 쓰기(사다리): 모양을 고르고, 주제를 뽑고, 한 칸씩 씁니다. 주장은 쓰는 사람이 정합니다.
@@ -99,7 +100,15 @@ function Board({ shape, topic }: { shape: Shape; topic?: string }) {
   useEffect(() => {
     if (!ready) return;
     saveDraft(shape.key, rec);
-    if (complete) saveRecord(rec);
+    if (complete) {
+      // 처음 다 쓴 때에만 날짜별 기록에 적습니다
+      let seen = false;
+      try {
+        seen = (JSON.parse(localStorage.getItem('samji-all:ladder-records') ?? '[]') as { id: string }[]).some((r) => r.id === rec.id);
+      } catch {}
+      saveRecord(rec);
+      if (!seen) addLog('ladder', rec.topic || rec.sentences[0] || '내 글');
+    }
   }, [rec, ready, complete, shape.key]);
 
   const update = (next: Partial<LadderRecord>) => setRec((r) => ({ ...r, ...next, updatedAt: new Date().toISOString() }));

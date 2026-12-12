@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import DanceBoard from './DanceBoard';
 import { BUILD_STEPS, LEVELS, buildBoards, fourBoards, type DanceId, type Level } from '../lib/dance';
+import { addLog } from '../lib/log';
 import s from './dance.module.css';
 
 const DONE_KEY = 'samji-all:dance-done';
@@ -34,6 +35,7 @@ export default function Dance({ id }: { id: DanceId }) {
   const doneCount = (list: { id: string }[]) => list.filter((b) => done.includes(b.id)).length;
 
   function markDone(bid: string) {
+    if (!done.includes(bid)) addLog('dance', board.title, board.sub);
     const next = Array.from(new Set([...done, bid]));
     setDone(next);
     try {

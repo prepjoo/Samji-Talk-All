@@ -9,6 +9,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </Link>
         <nav aria-label="큰 메뉴">
           <Link href="/">배우는 길</Link>
+          <Link href="/record">내 기록</Link>
           <Link href="/ai">AI 도구함</Link>
           <Link href="/map">전체 지도</Link>
           <Link href="/about">삼지토크란</Link>

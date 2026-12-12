@@ -1,0 +1,24 @@
+.root { display: grid; gap: 16px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 3vw, 22px); display: grid; gap: 10px; }
+.panel h2 { font-size: 1.2rem; margin: 0; }
+.panel h3 { font-size: 1rem; margin: 6px 0 0; }
+.soft { margin: 0; color: var(--soft); font-size: 0.92rem; }
+.warn { margin: 0; color: #b26a00; }
+.tip { margin: 0; padding: 10px 14px; border-radius: 12px; background: #eef3fd; }
+.quiet { background: transparent; color: var(--navy); border: 1px solid var(--line); font-weight: 600; }
+.foot { display: flex; gap: 8px; flex-wrap: wrap; }
+.totals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.totals a { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); text-decoration: none; }
+.totals b { font-size: 1.6rem; color: var(--navy); }
+.days { display: grid; gap: 6px; grid-template-columns: repeat(7, 1fr); }
+.days button { display: grid; gap: 2px; justify-items: center; padding: 8px 2px; background: var(--bg); color: var(--soft); border: 1.5px solid var(--line); border-radius: 12px; font-weight: 400; min-width: 0; }
+.days button span { font-size: 0.72rem; white-space: nowrap; }
+.days button b { font-size: 1.1rem; }
+.days .on { color: var(--ink); border-color: #9fb3d9; background: #eef3fd; }
+.days button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.list li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.list em { font-style: normal; color: var(--soft); }
+.list time { color: var(--soft); font-size: 0.85rem; }
+.kind { font-weight: 700; color: var(--navy); font-size: 0.88rem; white-space: nowrap; }
+@media (max-width: 480px) { .list li { grid-template-columns: 1fr auto; } .kind { grid-column: 1 / -1; } }

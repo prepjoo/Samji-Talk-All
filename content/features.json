@@ -99,7 +99,7 @@
     {"id":"rec-f3b","stage":"record","name":"내 기록 · 창업자","what":"이어 하기, 내 카드, 도장판, 다녀온 방, 말하기 성장표","from":["f3b","jong"],"old":"내 기록","status":"moved","note":"성장표는 1~3으로 스스로 표시하는 표. 점수 아님","path":"/rooms-app/index.html#/record"},
     {"id":"rec-univ","stage":"record","name":"내 기록 · 면접 연습","what":"열 번의 연습표, 답안, 경험카드, 녹음, 기록 복사와 가져오기","from":["univ"],"old":"내 기록","app":"univ","url":"/#record","status":"linked"},
     {"id":"notebook","stage":"record","name":"공책(계정)","what":"로그인하면 쓴 글이 날짜순으로 모임. 탈퇴하면 모두 지움","from":["saeng"],"old":"공책","app":"saeng","url":"/notebook","status":"linked","note":"통합앱 계정의 바탕으로 씀"},
-    {"id":"rec-expo","stage":"record","name":"날짜별 기록","what":"날마다 살핀 결과가 쌓임","from":["expo"],"old":"기록(날짜별 점수 변화)","app":"expo","url":"/","status":"linked","note":"새 30초 말하기는 답안과 말한 횟수를 이 기기에 남김. 날짜별로 모아 보는 화면은 내 기록을 옮길 때"},
+    {"id":"rec-expo","stage":"record","name":"내 기록 · 날짜별","what":"지난 14일 동안 날마다 한 것(30초 말하기, 균형체크, 워드댄싱, 한 칸씩 쓰기, 경험카드)과 모인 답안·카드 수. 기록을 파일로 내려받고 다른 기기에서 가져오기, 모두 지우기","from":["expo","univ"],"old":"기록(날짜별 점수 변화), 기록 복사와 가져오기","status":"moved","note":"옛 날짜별 점수 막대와 연속 출석 표시는 옮기지 않고, 그날 한 것의 가짓수만 보임. 옛 앱에 남은 기록을 가져오는 길은 아직 없음","path":"/record"},
     {"id":"t-memo","stage":"tools","name":"메모를 네 칸으로","what":"두서없는 메모를 주장·근거·증명·다시 주장으로 정리","from":["ody","saeng"],"old":"PREP 변환기, 어른용 변환기","path":"/ai/memo","status":"moved"},
     {"id":"t-feedback","stage":"tools","name":"네 칸 초안 살피기","what":"내가 쓴 네 칸에서 빈 곳을 짚고 고친 예시를 보여 줌","from":["ody"],"old":"PREP 피드백","path":"/ai/feedback","status":"moved"},
     {"id":"t-short","stage":"tools","name":"면접 답 다듬기 · 30초","what":"질문과 내 답을 세 문장, 30초 분량으로","from":["ody"],"old":"5D-Say 면접 코치 A코스","path":"/ai/interview-short","status":"moved"},
