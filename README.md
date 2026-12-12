@@ -15,6 +15,7 @@
 | `/dance/묶음이름` | 워드댄싱 다섯 묶음(build, close, first, second, third). 누르거나 끌어서 옮김. 문제는 `content/dance.json` |
 | `/ladder/build`, `/ladder/close` | 한 칸씩 쓰기(사다리). 모양·따져 보기는 `src/lib/ladder.ts`, 주제와 예시는 `content/ladder.json` |
 | `/speak` | 30초 말하기(질문, 네 칸, 준비 10초, 30초 시계, 녹음, 균형체크, 꼬리질문). 자료는 `content/speak.json` |
+| `/rooms` | 창업자의 방(옛 창업자 사이트를 옮긴 `public/rooms-app/`). 방 29개, 다섯 걸음, 균형체크 연습, 내 기록, 서재, 부모·선생님, 책 쪽 번호. 책 QR은 `/rooms-app/index.html?f=방이름` |
 | `/code` | 생각코딩(옛 화면을 그대로 옮긴 `public/code-app/`) |
 | `/embed/play/…`, `/embed/dance/…`, `/embed/ladder/…` | 머리와 메뉴가 없는 화면 |
 | `/map` | 전체 지도. 옛 앱의 기능이 어느 자리로 갔는지 보는 표(저자용) |

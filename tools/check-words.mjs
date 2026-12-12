@@ -54,6 +54,13 @@ for (const name of ['dance.json', 'games.json', 'ladder.json']) {
     });
 }
 
+// 창업자의 방(public/rooms-app)은 책과 짝이라 책의 글(서문, 삼장법사의 말)에 옛 낱말이 남아 있습니다(저자 결정 2026-12-13).
+// 그래서 낱말 전체를 보지 않고, 화면 이름이 바뀌었는지만 봅니다.
+for (const n of ['app.js', 'index.html']) {
+  const t = readFileSync(join(root, 'public', 'rooms-app', n), 'utf8');
+  for (const w of ['저울달기', '저울에 달기', 'BALANCE', "'틀 미정'", '결론(주장)', '증명(사례)']) if (t.includes(w)) report(`rooms-app/${n}`, w, '화면 이름이 옛 말로 남음');
+}
+
 // 대장의 짜임 검사
 const ids = new Set();
 for (const f of data.features) {

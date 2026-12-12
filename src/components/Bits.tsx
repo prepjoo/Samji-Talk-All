@@ -26,7 +26,7 @@ export function FeatureCard({ f }: { f: Feature }) {
     </>
   );
   if (!href) return <div className="card off">{inner}</div>;
-  if (f.path && !f.path.endsWith('.html')) return <Link className="card" href={href}>{inner}</Link>;
+  if (f.path && !f.path.includes('.html')) return <Link className="card" href={href}>{inner}</Link>;
   if (f.path) return <a className="card" href={href}>{inner}</a>;
   return (
     <a className="card" href={href} target="_blank" rel="noopener noreferrer">
