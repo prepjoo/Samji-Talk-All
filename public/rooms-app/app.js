@@ -6,10 +6,10 @@ var D = window.B3DATA, app = document.getElementById('app');
 var h = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
 var FORMS = {
-  prep: { ko: '프렙', en: 'PREP', say: '믿게 하는 말', ask: '“왜 그렇게 생각해?”', use: '내 생각이 옳다고 말할 때', scale: '사실과 생각', pans: ['사실', '생각'], panNote: ['누가 확인해도 같은 것', '사람마다 다를 수 있는 것'], icon: 'palgye', mate: '저팔계', flow: '주장 → 근거 → 증명 → 다시 주장',
+  prep: { ko: '프렙', en: 'PREP', say: '믿게 하는 말', ask: '“왜 그렇게 생각해?”', use: '내 생각이 옳다고 말할 때', scale: '사실과 생각', pans: ['사실', '생각'], panNote: ['누가 확인해도 같은 것', '사람마다 다를 수 있는 것'], icon: 'ogong', mate: '손오공', flow: '주장 → 근거 → 증명 → 다시 주장',
     cells: { elem: ['주장', '근거', '증명', '다시 주장'], ms: ['주장', '근거', '증명', '다시 주장'] }, starts: ['나는', '왜냐하면', '예를 들면', '그래서'],
     check: { elem: '내 증명 칸에 누가 확인해도 같은 사실이 있어요', ms: '증명 칸에 누가 확인해도 같은 사실이 있다' } },
-  aha: { ko: '아하', en: 'AWHA', say: '움직이게 하는 말', ask: '“그래서 나는 뭘 하면 돼?”', use: '상대에게 할 일을 권할 때', scale: '이해와 행동', pans: ['이해', '행동'], panNote: ['듣는 사람이 알게 되는 것', '듣는 사람이 하게 되는 것'], icon: 'ogong', mate: '손오공', flow: '행동 → 이유 → 방법 → 다시 행동',
+  aha: { ko: '아하', en: 'AWHA', say: '움직이게 하는 말', ask: '“그래서 나는 뭘 하면 돼?”', use: '상대에게 할 일을 권할 때', scale: '이해와 행동', pans: ['이해', '행동'], panNote: ['듣는 사람이 알게 되는 것', '듣는 사람이 하게 되는 것'], icon: 'palgye', mate: '저팔계', flow: '행동 → 이유 → 방법 → 다시 행동',
     cells: { elem: ['행동', '이유', '방법', '다시 행동'], ms: ['행동', '이유', '방법', '다시 행동'] }, starts: ['', '왜냐하면', '이렇게 하면', '그러니'],
     check: { elem: '내 마지막 칸에 언제, 무엇을 할지 있어요', ms: '마지막 칸에 시점과 첫걸음이 있다' } },
   crib: { ko: '크립', en: 'CRIB', say: '귀 기울이게 하는 말', ask: '“그게 왜 문제야?”', use: '문제를 찾아서 알릴 때', scale: '손실과 이익', pans: ['손실', '이익'], panNote: ['그대로 두면 잃는 것', '바꾸면 얻는 것'], icon: 'ojeong', mate: '사오정', flow: '문제 상황 → 손실 → 아이디어 → 이익',

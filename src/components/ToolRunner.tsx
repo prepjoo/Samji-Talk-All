@@ -88,7 +88,17 @@ export default function ToolRunner({ tool }: { tool: View }) {
 
       {tool.kind === 'once' ? (
         <form onSubmit={runOnce} className="form">
-          {(tool.fields || []).map((f) => (
+          {(tool.fields || []).map((f) => f.options ? (
+            // 고르는 칸은 단추라서 label로 감싸지 않습니다(감싸면 단추 이름이 모두 칸 이름으로 읽힙니다)
+            <div key={f.id} className="optfield">
+              <span>{f.label}</span>
+              <span className="opts" role="group" aria-label={f.label}>
+                {f.options.map((o) => (
+                  <button key={o} type="button" aria-pressed={fields[f.id] === o} onClick={() => setFields({ ...fields, [f.id]: o })}>{o}</button>
+                ))}
+              </span>
+            </div>
+          ) : (
             <label key={f.id}>
               <span>
                 {f.label}

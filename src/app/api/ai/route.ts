@@ -35,6 +35,7 @@ export async function POST(req: Request) {
       for (const f of tool.fields || []) {
         const v = typeof fields[f.id] === 'string' ? (fields[f.id] as string).trim() : '';
         if (!v && !f.optional) return fail(`'${f.label}' 칸이 비어 있습니다.`, 400);
+        if (v && f.options && !f.options.includes(v)) return fail(`'${f.label}'에서 하나를 골라 주세요.`, 400);
         if (v) lines.push(`[${f.label}]\n${v}`);
       }
       const text = lines.join('\n\n');

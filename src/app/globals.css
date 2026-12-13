@@ -167,3 +167,8 @@ button.quiet { background: transparent; color: var(--navy); border: 1px solid va
 .qa summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 .qa p { margin: 0 0 14px; }
 .card p { margin: 0; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.opts button { background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: 7px 14px; font-weight: 600; }
+.opts button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.optfield { display: grid; gap: 6px; }
+.optfield > span:first-child { font-weight: 700; }
