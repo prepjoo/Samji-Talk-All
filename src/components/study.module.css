@@ -35,3 +35,10 @@
 .notes dt { font-weight: 700; color: var(--navy); }
 .notes dd { margin: 0; }
 .linkBtn { display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; }
+.field { display: grid; gap: 4px; }
+.field em { font-style: normal; color: var(--soft); font-size: 0.9rem; margin-left: 4px; }
+.field textarea { width: 100%; box-sizing: border-box; }
+.linkQuiet { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--navy); text-decoration: none; font-weight: 600; }
+.clock { font-size: clamp(2.6rem, 10vw, 4rem); font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; color: var(--navy); }
+.bar { height: 14px; border-radius: 999px; background: #e6e9ef; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--navy); transition: width 1s linear; }

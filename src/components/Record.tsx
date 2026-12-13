@@ -65,6 +65,7 @@ export default function Record() {
           <li><a href="/dance/build"><b>{counts.dance}</b> 마친 워드댄싱 문제</a></li>
           <li><a href="/ladder/build"><b>{counts.ladder}</b> 한 칸씩 쓴 글</a></li>
         </ul>
+        <p className={s.soft}>지금까지 한 것 {log.length}가지, 지난 7일 동안 {days.slice(-7).reduce((a, d) => a + d.n, 0)}가지.</p>
         <p className={s.soft}>창업자의 방에서 남긴 카드와 도장판은 <a href="/rooms-app/index.html#/record">방의 내 기록</a>에 따로 모입니다.</p>
       </section>
 
