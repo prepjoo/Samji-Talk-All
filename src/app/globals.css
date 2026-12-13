@@ -159,3 +159,11 @@ button.quiet { background: transparent; color: var(--navy); border: 1px solid va
 .small { font-size: 0.88rem; color: var(--soft); }
 .embed h1 { font-size: 1.3rem; }
 .wideembed { max-width: 1040px; }
+
+/* 안내 글 */
+.page .soft { color: var(--soft); font-size: 0.93rem; }
+.page .pick { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.qa { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 0 16px; margin: 8px 0; }
+.qa summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.qa p { margin: 0 0 14px; }
+.card p { margin: 0; }
