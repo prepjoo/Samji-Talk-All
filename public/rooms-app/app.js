@@ -157,6 +157,10 @@ function stepRead(r, st, f, C, ms, T) {
     pre = '<p>제목 “' + h(r.title) + '”을 보고 떠오르는 내 생각을 먼저 적어요. 정답은 없어요.</p>' + fld('나는 이렇게 생각해. 왜냐하면', 'pre.why', '');
   }
   return '<div><div class="small mute">' + h(r.company) + ' · ' + h(r.year) + '년 · ' + h(r.country) + (r.field ? ' · ' + h(r.field) : '') + '</div><h1>' + h(r.title) + '</h1><p class="lead">' + h(r.oneliner) + '</p></div>' +
+    (FROM_BOOK === r.id ? '<div class="blk tint arrive"><h2>책에서 오는 길이군요. 어디까지 했어요?</h2><div class="row">' +
+      '<a class="btn sm" href="#/room/' + r.id + '/speak">다 했어요 · 바로 말하기로</a>' +
+      '<a class="btn ghost sm" href="/dance/' + ({ prep: 'first', aha: 'second', crib: 'third' }[r.form] || 'first') + '">몸풀기 · 워드댄싱 한 판</a></div>' +
+      '<p class="small mute">아직이면 아래에서 같이 읽어요.</p></div>' : '') +
     '<div class="blk tint"><h2>읽기 전에</h2>' + pre + '</div>' +
     (r.words.length ? '<div class="words"><b class="fc">미리 알아 두기</b>　' + r.words.map(function (w) { return '<b>' + h(w[0]) + '</b> ' + h(w[1]); }).join(' · ') + '</div>' : '') +
     '<div class="story">' + r.story.map(function (s, i) { return '<div class="scene"><h3>' + (i + 1) + '. ' + h(s.title) + '</h3><p>' + s.text + '</p></div>'; }).join('') + '</div>' +
@@ -391,7 +395,8 @@ function render(keepScroll) {
   var name = page === 'room' && D.rooms[p[1]] ? D.rooms[p[1]].name + '의 방 · ' : '';
   document.title = name + '창업자의 방 · 삼지토크 통합앱';
 }
-var m = location.search.match(/[?&]f=([a-z0-9_-]+)/); if (m && D.rooms[m[1]]) { history.replaceState(null, '', location.pathname + '#/room/' + m[1]); }
+var FROM_BOOK = ''; // 책의 QR로 들어온 방. 첫 화면에 '책에서 어디까지 했어요?'를 한 번 보여 줍니다.
+var m = location.search.match(/[?&]f=([a-z0-9_-]+)/); if (m && D.rooms[m[1]]) { FROM_BOOK = m[1]; history.replaceState(null, '', location.pathname + '#/room/' + m[1]); }
 window.addEventListener('hashchange', function () { render(false); });
 
 app.addEventListener('input', function (e) {
