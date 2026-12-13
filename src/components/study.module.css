@@ -25,3 +25,13 @@
 .after { border-style: dashed !important; }
 .weak { padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 1.1rem; font-weight: 600; }
 .answer { padding: 10px 14px; border-radius: 12px; background: #eef3fd; }
+.pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.side { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg); display: grid; gap: 8px; }
+.picked { border-color: var(--navy); }
+.sideName { font-weight: 800; color: var(--navy); }
+.sideName em { font-style: normal; font-weight: 600; color: var(--soft); }
+.notes { margin: 4px 0 0; display: grid; gap: 4px; font-size: 0.93rem; border-top: 1px dashed var(--line); padding-top: 8px; }
+.notes > div { display: grid; grid-template-columns: 5.4em 1fr; gap: 8px; }
+.notes dt { font-weight: 700; color: var(--navy); }
+.notes dd { margin: 0; }
+.linkBtn { display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; }

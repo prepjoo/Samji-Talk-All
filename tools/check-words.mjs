@@ -16,7 +16,7 @@ const files = [];
     else if (/\.(tsx?|json|css)$/.test(name)) files.push(p);
   }
 })(join(root, 'src'));
-files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'), join(root, 'content', 'dance.json'), join(root, 'content', 'ladder.json'), join(root, 'content', 'speak.json'), join(root, 'content', 'aicheck.json'), join(root, 'content', 'expcard.json'), join(root, 'content', 'study.json'));
+files.push(join(root, 'content', 'ai-tools.ts'), join(root, 'content', 'games.json'), join(root, 'content', 'dance.json'), join(root, 'content', 'ladder.json'), join(root, 'content', 'speak.json'), join(root, 'content', 'aicheck.json'), join(root, 'content', 'expcard.json'), join(root, 'content', 'study.json'), join(root, 'content', 'deck12.json'), join(root, 'content', 'compare.json'));
 for (const n of ['app.js', 'data.js', 'index.html']) files.push(join(root, 'public', 'code-app', n));
 
 let bad = 0;
