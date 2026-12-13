@@ -50,7 +50,7 @@
   "features": [
     {"id":"about","stage":"start","name":"삼지토크란","what":"삼지작법, 토크코드 1·2·3, 세 코드를 한 쪽으로 읽기","from":["expo","rooms","ody","saeng"],"old":"유래 화면, 읽을거리, PREP이란?, 왜 필요한가","path":"/about","status":"moved"},
     {"id":"origin","stage":"start","name":"유래 자세히","what":"진나와 인명학, 종·인·유, 현장의 토론 이야기, 세 코드가 응용이라는 것, 기대는 옛 책","from":["expo"],"old":"유래","status":"moved","path":"/guide/origin","note":"연도와 사람 수는 전기의 기록이라고 글에 밝힘. 옛 글의 \"왕 18명, 스님 3,000명\" 같은 숫자는 \"열여덟 명과 수천 명\"으로 줄임. 시작 단계라 세 코드를 이름 없이 번호로 보임"},
-    {"id":"lib-rooms","stage":"start","name":"읽을거리 일곱 편","what":"책의 서문: 말하기, 삼지작법, 창업자, 삼장법사 이야기. 책과 앱 함께 쓰는 법","from":["rooms"],"old":"읽을거리(생각 서재)","status":"moved","path":"/rooms-app/index.html#/library","note":"따로 만들지 않음. 이미 옮긴 창업자의 방의 서재와 부모·선생님 쪽에 같은 글이 있음. 책의 서문이라 책의 낱말 그대로 둠"},
+    {"id":"lib-rooms","stage":"start","name":"읽을거리 일곱 편","what":"책의 서문: 말하기, 삼지작법, 창업자, 삼장법사 이야기. 책과 앱 함께 쓰는 법","from":["rooms"],"old":"읽을거리(생각 서재)","status":"moved","path":"/rooms-app/index.html#/guide","note":"따로 만들지 않음. 이미 옮긴 창업자의 방의 부모·선생님 쪽에 같은 글이 접혀 있음(제목을 누르면 펼쳐짐). 책의 서문이라 책의 낱말 그대로 둠"},
     {"id":"why","stage":"start","name":"왜 내 생각을 먼저 써야 하나","what":"AI를 켜기 전에 내 말을 먼저 세우는 까닭, AI와 과제를 할 때의 네 장면, 그냥 시킨 말과 네 칸으로 시킨 말 견주기","from":["saeng"],"old":"왜 필요한가","status":"moved","path":"/guide/why"},
     {"id":"find","stage":"s1","name":"카드 찾기","what":"카드 넷 가운데 주장인 카드, 주장을 받치는 근거를 찾기","from":["saeng"],"old":"카드 찾기","status":"moved","path":"/play/find","note":"옮기면서 \"이유\"를 \"근거\"로 맞춤"},
     {"id":"counter","stage":"s1","name":"반대 예 찾기","what":"\"모두 그렇다\"는 말을 깨는 그림을 찾기","from":["saeng"],"old":"반대 예 찾기","status":"moved","path":"/play/counter"},
