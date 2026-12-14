@@ -265,7 +265,7 @@ export function BoothResult() {
     setReady(true);
   }, []);
   if (!ready) return null;
-  if (!r) return <p>결과를 읽지 못했어요. 부스에서 QR을 다시 찍어 주세요.</p>;
+  if (!r) return <p>결과를 읽지 못했어요. 부스에서 QR을 다시 찍어 주세요. 예전 행사에서 받은 QR이라면 그때의 결과 화면은 더 열리지 않아요. <a href="/speak">30초 말하기</a>에서 다시 해 볼 수 있어요.</p>;
   const check = CHECKS[r.frame];
   const both = r.sides[0] && r.sides[1];
   return (

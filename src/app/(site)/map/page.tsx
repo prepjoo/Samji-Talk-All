@@ -12,6 +12,7 @@ export default function MapPage() {
         더하면 됩니다.
       </p>
       <MapTable />
+      <p className="soft">옮기지 않기로 한 것: 점검 다섯 가지 설명(옛 박람회판). 기준의 점검은 균형체크 세 쌍뿐이라 뺐습니다(2026-12-14).</p>
     </section>
   );
 }

@@ -4,7 +4,7 @@ const PSL={P1:{name:'주장',q:'무엇을 만들까?',c:'var(--red)'},R:{name:'�
 const WHS=[
  {id:'prep',verb:'만들어 줘',steps:['주장','근거','증명','다시 주장'],name:'첫째 코드',en:'1-2-3-1',desc:'AI에게 만들고 싶은 앱의 기능을 설명하는 방법',order:'주장 → 근거 → 증명 → 다시 주장',open:true},
  {id:'awha',verb:'고쳐 줘',steps:['행동','이유','방법','다시 행동'],name:'둘째 코드',en:'1-2-2-1',desc:'AI에게 만든 앱을 고치게 하는 방법',order:'행동 → 이유 → 방법 → 다시 행동',open:true},
- {id:'crib',verb:'뭘 만들까',steps:['문제 상황','손실','아이디어','이익'],name:'셋째 코드',en:'3-2-1-2',desc:'AI에게 어떤 앱을 만들어야 하는지 설명하는 방법',order:'문제 상황 → 손실 → 아이디어 → 이익',open:false}
+ {id:'crib',verb:'뭘 만들까',steps:['문제 상황','손실','아이디어','이익'],name:'셋째 코드',en:'3-2-1-2',desc:'AI에게 어떤 앱을 만들어야 하는지 설명하는 방법',order:'문제 상황 → 손실 → 아이디어 → 이익',open:true}
 ];
 const SIZE={'일곱 살 동생':'dong','동생이':'dong','할머니':'halmeoni','할머니가':'halmeoni'};
 const WHY={P1:'무엇을 만들지가 없어요.',R:'누가, 왜 쓰는지가 없어요.',E:'무엇이 몇 개, 어떻게 되는지가 없어요.',P2:'언제 성공인지 기준이 없어요.'};
@@ -82,6 +82,47 @@ const AWQ=QS.filter(q=>q.wh==='prep').map((p,mi)=>{
   return {...p,id:'w'+p.id,wh:'awha',tab:p.tab+' 고치기',defect:DEFECT[p.kind],sym:T.sym,txt:[],opts:{},blocks:hashSort(blocks,'w'+p.id)};
 });
 QS.push(...AWQ);
+
+/* ---------- 셋째 창고: 무엇이 문제인지부터 말해, 어떤 앱을 만들지 제안하기 ---------- */
+const CKS=['C','L','I','B'];
+const CSL={C:{name:'문제 상황',q:'지금 무엇이 문제일까? (본 대로, 센 대로)',c:'var(--green)'},L:{name:'손실',q:'그대로 두면 무엇을 잃을까?',c:'var(--blue)'},I:{name:'아이디어',q:'그래서 어떤 앱을 만들까?',c:'var(--red)'},B:{name:'이익',q:'그러면 무엇이 좋아질까?',c:'var(--blue)'}};
+const CWHY={C:'느낌만 있어요. 몇 번, 얼마나처럼 누구나 확인할 수 있는 사실이 없어요.',L:'실제로 일어날 일보다 크게 부풀렸어요.',I:'어떤 앱인지, 무엇을 하는 앱인지가 없어요.',B:'무엇이 얼마나 좋아지는지가 없어요.'};
+const CSAY={C:'무엇이 문제인지 알 수 없어서, AI가 "어떤 점이 불편한가요?" 하고 되묻기만 했어요.',L:'손실을 부풀려서, 작은 앱 대신 경보가 울리는 거대한 앱이 만들어졌어요.',I:'어떤 앱인지가 없어서, 이름도 버튼도 정하지 못한 앱이 만들어졌어요.',B:'무엇이 좋아지는지가 없어서, 만든 앱이 쓸모 있는지 확인할 수 없어요.'};
+function crText(p){
+  const t=p.title,x=t.replace(/ (뽑기|퀴즈|체크|타이머|세기|점수판)$/,'');
+  return {
+   draw:{C:[`지금 우리는 '${x}' 하나를 정하는 데 5분이 넘게 걸려.`,'정하는 게 너무 귀찮아.'],
+    L:['그대로 두면 정하다가 시간이 다 가서, 정작 하려던 일을 못 하게 돼.','그대로 두면 세상이 끝날 거야.'],
+    I:[`그래서 버튼을 누르면 하나를 골라 주는 '${t}' 앱을 만들면 좋겠어.`,'그래서 뭔가 좋은 앱을 만들어 줘.'],
+    B:['그러면 정하는 시간이 5분에서 10초로 줄어.','그러면 그냥 좋을 거야.']},
+   quiz:{C:[`지금 나는 '${x}' 문제를 풀어 볼 데가 없어서, 지난주에 한 문제도 못 풀었어.`,'공부가 너무 재미없어.'],
+    L:['그대로 두면 헷갈리는 것을 계속 헷갈린 채로 지나가게 돼.','그대로 두면 평생 아무것도 모르게 될 거야.'],
+    I:[`그래서 문제를 내고 맞았는지 알려 주는 '${t}' 앱을 만들면 좋겠어.`,'그래서 뭔가 좋은 앱을 만들어 줘.'],
+    B:['그러면 하루에 세 문제씩 풀면서 틀린 것을 바로 알 수 있어.','그러면 그냥 좋을 거야.']},
+   check:{C:[`지금 나는 '${x}' 할 일을 일주일에 세 번은 빠뜨려.`,'할 일이 너무 많아서 싫어.'],
+    L:['그대로 두면 빠뜨린 줄도 모르고 하루가 지나가.','그대로 두면 모든 것이 엉망이 될 거야.'],
+    I:[`그래서 할 일을 목록으로 보여 주고 하나씩 체크하는 '${t}' 앱을 만들면 좋겠어.`,'그래서 뭔가 좋은 앱을 만들어 줘.'],
+    B:['그러면 빠뜨린 것이 한눈에 보여서, 세 번이던 것이 0번으로 줄어.','그러면 그냥 좋을 거야.']},
+   timer:{C:[`지금 나는 '${x}' 시간을 재지 않아서, 어제도 얼마나 했는지 몰랐어.`,'시간이 너무 빨리 가.'],
+    L:['그대로 두면 너무 짧게 하거나 너무 길게 하게 돼.','그대로 두면 하루가 통째로 사라질 거야.'],
+    I:[`그래서 시간을 세다가 0이 되면 알려 주는 '${t}' 앱을 만들면 좋겠어.`,'그래서 뭔가 좋은 앱을 만들어 줘.'],
+    B:['그러면 정한 시간만큼 딱 맞게 할 수 있어.','그러면 그냥 좋을 거야.']},
+   counter:{C:[`지금 나는 '${x}' 숫자를 머리로만 세서, 어제 얼마였는지 기억이 안 나.`,'세는 게 너무 귀찮아.'],
+    L:['그대로 두면 늘었는지 줄었는지 알 수 없어.','그대로 두면 영영 아무것도 못 세게 될 거야.'],
+    I:[`그래서 버튼을 누를 때마다 숫자가 올라가는 '${t}' 앱을 만들면 좋겠어.`,'그래서 뭔가 좋은 앱을 만들어 줘.'],
+    B:['그러면 오늘 숫자가 화면에 남아서 어제와 견줄 수 있어.','그러면 그냥 좋을 거야.']}
+  }[p.kind];
+}
+const CRQ=QS.filter(q=>q.wh==='prep').map(p=>{
+  const T=crText(p),ids={C:['a','e'],L:['f','b'],I:['c','g'],B:['h','d']},blocks=[];
+  for(const k of CKS){
+    blocks.push({id:ids[k][0],k,ok:1,seg:[T[k][0]]});
+    blocks.push({id:ids[k][1],k,ok:0,seg:[T[k][1]],why:CWHY[k],say:CSAY[k]});
+  }
+  return {...p,id:'c'+p.id,wh:'crib',tab:p.tab+' 제안하기',txt:[],opts:{},blocks:hashSort(blocks,'c'+p.id)};
+});
+QS.push(...CRQ);
+const KSOF=wh=>wh==='awha'?AKS:wh==='crib'?CKS:PKS,SLOF=wh=>wh==='awha'?ASL:wh==='crib'?CSL:PSL;
 let KS=PKS,SL=PSL;
 const QBY=Object.fromEntries(QS.map(q=>[q.id,q]));
 const SKEY='sjlogic-v3';
@@ -145,7 +186,7 @@ function openQ(id){
   stopTimer();
   Q=QBY[id];V=VALS[id];S=[];LAST=null;shown=false;R=null;TOPIC=Q.topic;
   const w=WHS.find(x=>x.id===Q.wh);
-  KS=Q.wh==='awha'?AKS:PKS;SL=Q.wh==='awha'?ASL:PSL;
+  KS=KSOF(Q.wh);SL=SLOF(Q.wh);
   $('shophead').innerHTML=whHead(w,Q.topic)+tabsHTML(w,Q.topic,Q.id)+(Q.sym?`<p class="bugcard"><b>고장 신고</b>${esc(Q.sym)}</p>`:'');
   $('rule').innerHTML='<b>생각 순서</b><ul>'+KS.map(k=>`<li><b style="color:${SL[k].c}">${SL[k].name}</b> ${SL[k].q}</li>`).join('')+'</ul>';
   $('bugs').innerHTML='<li class="ok"><b>아직</b>버그확인을 누르면 여기에 버그가 나와요.</li>';$('bugs').classList.remove('stale');
@@ -153,6 +194,7 @@ function openQ(id){
   $('home').hidden=true;$('shop').hidden=false;document.body.classList.add('shop-on');
   renderMeter(null);renderAll();renderLog();setPane('tray');$('mdot').hidden=true;
   if(Q.wh==='awha'){R=awBase();applyDefect(R);R.bugs=[];initState(R);paint();$('talk').innerHTML=`<li>지금은 고장 난 앱이에요. ${esc(Q.sym)} 행동 · 이유 · 방법 · 다시 행동 네 줄로 고쳐 달라고 해 보세요.</li>`}
+  else if(Q.wh==='crib'){idle('아직 앱이 없어요.<br>무엇이 문제인지부터 말해 보세요');$('talk').innerHTML='<li>이번에는 만들 앱이 정해져 있지 않아요. 문제 상황 · 손실 · 아이디어 · 이익 네 줄로, 어떤 앱이 왜 필요한지 말해 보세요.</li>'}
   else idle('문장 블록을 붙이고<br>버그확인을 눌러 보세요');
   scrollTo(0,0);
 }
@@ -293,6 +335,7 @@ function run(){
   });
   for(let i=4;i<S.length;i++)bugs.push({line:i+1,type:'남는 줄',msg:`${i+1}번째 줄은 남는 줄이에요. 이 코드는 네 줄이면 충분해요.`});
   if(Q.wh==='awha')return awRun(st,bugs);
+  if(Q.wh==='crib')return crRun(st,bugs);
   const trapOf=k=>byId(S[KS.indexOf(k)]);
   const r={st,bugs,kind:Q.kind,title:Q.title,pool:[],size:'family',mode:'normal',btn:V.btn||'버튼',n:+(V.n||1),done:'ok',talk:[]};
   const miss=k=>st[k]==='empty'||st[k]==='mis';
@@ -354,6 +397,16 @@ const doneText=r=>r.done==='ok'?esc(fill(Q.done)):'';
 function drawHTML(r){
   const inner=`<div class="out" id="out">버튼을 눌러 보세요</div>`+(r.mode==='many'?hund('pick','눌러'):`<div class="pwrap"><button type="button" class="pick" data-act="pick">${esc(r.btn)}</button></div>`);
   return frame(r,inner+okb(r));
+}
+function crRun(st,bugs){
+  const r=awBase();r.st=st;r.bugs=bugs;
+  const bad=k=>st[k]!=='ok';
+  if(bad('C')){r.oddTitle=true;r.talk.push(CSAY.C)}
+  if(bad('L')){r.size='giant';r.talk.push(CSAY.L)}
+  if(bad('I')){r.title='이름 없는 앱';r.btn='???';r.talk.push(CSAY.I)}
+  if(bad('B'))r.talk.push(CSAY.B);
+  if(!r.talk.length)r.talk.push('문제를 알아듣고, 제안한 대로 앱을 만들었어요. 직접 눌러 보세요!');
+  return r;
 }
 function checkHTML(r){
   const items=r.mode==='many'?Array.from({length:100},(_,i)=>'할 일 '+(i+1)):r.pool;
@@ -448,7 +501,7 @@ function make(){
     if(isM()){$('mdot').hidden=false;toast(r.bugs.length?`버그 ${r.bugs.length}개! 아래 버그 알림을 보세요.`:'버그 0개! AI가 만든 앱도 보세요.')}
     initState(r);
     $('bugs').classList.remove('stale');
-    $('bugs').innerHTML=r.bugs.length?r.bugs.map(x=>`<li><b>${x.type} 버그</b>${esc(x.msg)}</li>`).join(''):`<li class="ok"><b>버그 0개</b>네 줄이 모두 제자리에 있어요. ${Q.wh==='awha'?'둘째 코드':'첫째 코드'} 코딩 완성!</li>`;
+    $('bugs').innerHTML=r.bugs.length?r.bugs.map(x=>`<li><b>${x.type} 버그</b>${esc(x.msg)}</li>`).join(''):`<li class="ok"><b>버그 0개</b>네 줄이 모두 제자리에 있어요. ${WHS.find(x=>x.id===Q.wh).name} 코딩 완성!</li>`;
     renderAll();paint();renderMeter(r);
     $('talk').innerHTML=r.talk.length?r.talk.map(t=>`<li>${esc(t)}</li>`).join(''):'<li>쓴 그대로 만들어졌어요. 직접 눌러 보세요!</li>';
     LOG.push(`${Q.topic} 블록${Q.slot} 버그 ${r.bugs.length}`);renderLog();
@@ -458,11 +511,11 @@ function make(){
       $('shophead').innerHTML=whHead(w,Q.topic)+tabsHTML(w,Q.topic,Q.id)+(Q.sym?`<p class="bugcard"><b>고장 신고</b>${esc(Q.sym)}</p>`:'');
       const same=q=>q.wh===Q.wh&&q.topic===Q.topic&&!DONE[q.id];
       const next=QS.find(q=>same(q)&&q.slot>Q.slot)||QS.find(same);
-      const nw=!next&&Q.wh==='prep'?QS.find(q=>q.wh==='awha'&&q.topic===Q.topic&&!DONE[q.id]):null;
+      const nwid={prep:'awha',awha:'crib'}[Q.wh],nw=!next&&nwid?QS.find(q=>q.wh===nwid&&q.topic===Q.topic&&!DONE[q.id]):null;
       let msg,btn;
       if(next){msg=`다음은 블록 ${next.slot} '${esc(next.tab)}'예요.`;btn=`<button type="button" data-go="${next.id}">블록 ${next.slot}로</button>`}
-      else if(nw){msg=`'${esc(Q.topic)}' 영역의 첫째 창고 블록을 모두 만들었어요. 둘째 창고 문이 열렸어요! 이번에는 만든 앱의 고장을 고쳐 볼 차례예요.`;btn=`<button type="button" data-go="${nw.id}">둘째 창고로</button>`}
-      else{msg=`'${esc(Q.topic)}' 영역의 ${w.name} 블록을 모두 만들었어요.${Q.wh==='awha'?' 셋째 창고는 다음에 열려요.':''} 다른 영역도 골라 보세요.`;btn='<button type="button" data-home="1">영역 고르기</button>'}
+      else if(nw){const two=nwid==='awha';msg=`'${esc(Q.topic)}' 영역의 ${two?'첫째':'둘째'} 창고 블록을 모두 만들었어요. ${two?'둘째':'셋째'} 창고 문이 열렸어요! ${two?'이번에는 만든 앱의 고장을 고쳐 볼 차례예요.':'이번에는 무엇이 문제인지부터 말해, 어떤 앱을 만들지 제안해 볼 차례예요.'}`;btn=`<button type="button" data-go="${nw.id}">${two?'둘째':'셋째'} 창고로</button>`}
+      else{msg=`'${esc(Q.topic)}' 영역의 ${w.name} 블록을 모두 만들었어요. 다른 영역도 골라 보세요.`;btn='<button type="button" data-home="1">영역 고르기</button>'}
       $('clear').innerHTML=`<div class="clear"><b>블록 ${Q.slot} 완성!</b><p>${msg}</p>${btn}</div>`;
     }
   },fast?0:900);

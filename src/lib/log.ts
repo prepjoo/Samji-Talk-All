@@ -1,10 +1,10 @@
 // 날짜별 기록: 무엇을 했는지만 이 기기에 적습니다. 점수는 없습니다.
 
-export type LogKind = 'speak' | 'check' | 'dance' | 'ladder' | 'card' | 'play';
+export type LogKind = 'speak' | 'check' | 'dance' | 'ladder' | 'card' | 'play' | 'after';
 export type LogItem = { at: string; day: string; kind: LogKind; title: string; note?: string };
 
 const KEY = 'samji-all:log';
-export const KIND_NAME: Record<LogKind, string> = { speak: '30초 말하기', check: '균형체크', dance: '워드댄싱', ladder: '한 칸씩 쓰기', card: '경험카드', play: '놀이' };
+export const KIND_NAME: Record<LogKind, string> = { speak: '30초 말하기', check: '균형체크', dance: '워드댄싱', ladder: '한 칸씩 쓰기', card: '경험카드', play: '놀이', after: '따져보기' };
 export const dayKey = (d = new Date()) => d.toLocaleDateString('sv-SE'); // 2026-12-13 꼴
 
 export function loadLog(): LogItem[] {

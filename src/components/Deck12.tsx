@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DanceBoard from './DanceBoard';
 import data from '../../content/deck12.json';
 import speak from '../../content/speak.json';
@@ -34,6 +34,11 @@ function board(set: Set): Board {
 
 export default function Deck12() {
   const [n, setN] = useState(0);
+  // 옛 카드 QR의 세트 번호(?s=가1 … 마1)로 들어오면 그 세트를 엽니다
+  useEffect(() => {
+    const k = '가나다라마'.indexOf((new URLSearchParams(window.location.search).get('s') ?? '').charAt(0));
+    if (k >= 0 && k < SETS.length) setN(k);
+  }, []);
   const set = SETS[n];
   return (
     <div className={s.root}>

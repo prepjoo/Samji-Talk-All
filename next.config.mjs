@@ -5,6 +5,11 @@ const nextConfig = {
     return [
       { source: '/code', destination: '/code-app/index.html', permanent: false },
       { source: '/rooms', destination: '/rooms-app/index.html', permanent: false },
+      // 옛 앱의 인쇄된 QR 주소 꼴을 새 자리로 넘깁니다. 물음표 뒤의 값은 그대로 따라갑니다.
+      { source: '/', has: [{ type: 'query', key: 'q' }], destination: '/speak', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 's' }], destination: '/deck12', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'f' }], destination: '/rooms-app/index.html', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'r' }], destination: '/booth/result', permanent: false },
     ];
   },
 };

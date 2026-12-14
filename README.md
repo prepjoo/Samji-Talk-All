@@ -40,6 +40,7 @@
 2. 프로젝트의 **Settings → Environment Variables**에 아래를 넣습니다.
    - `ANTHROPIC_API_KEY`: Claude를 부르는 열쇠. 꼭 넣어야 AI 도구가 움직입니다.
    - `AI_PASSCODE`: (권함) 아무 글자나 정해 넣으면, 그 열쇠말을 아는 사람만 AI 도구를 쓸 수 있습니다. 넣지 않으면 주소를 아는 누구나 쓸 수 있어 비용이 나갈 수 있습니다.
+   - `CONTACT_EMAIL`: (선택) 문의를 받을 메일 주소. 넣고 다시 배포하면 '문의 보내기'에 보내기 단추가 생깁니다. 주소는 화면의 메일 링크에 들어가므로 공개해도 되는 주소를 넣습니다.
    - `CLAUDE_MODEL`: (넣지 않아도 됨) 쓰는 모델 이름. 기본은 `claude-sonnet-5-5`.
 3. 값을 넣은 뒤 **Deployments → Redeploy**를 한 번 누릅니다.
 
