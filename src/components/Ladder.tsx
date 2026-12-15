@@ -8,7 +8,7 @@ import {
 import { addLog } from '../lib/log';
 import s from './ladder.module.css';
 
-// 한 칸씩 쓰기(사다리): 모양을 고르고, 주제를 뽑고, 한 칸씩 씁니다. 주장은 쓰는 사람이 정합니다.
+// 한 칸씩 쓰기(사다리): 모양을 고르고, 답할 질문을 뽑고, 한 칸씩 씁니다. 주장은 쓰는 사람이 정합니다.
 // 열린 칸은 언제나 하나이고, 따져 보기 질문에 모두 표시해야 다음 칸이 열립니다.
 
 function Dots({ shape, progress }: { shape: Shape; progress?: number }) {
@@ -51,8 +51,8 @@ export default function Ladder({ id }: { id: LadderId }) {
         ))}
       </div>
       <div className={s.topicRow}>
-        <button type="button" onClick={draw}>{topic ? '다른 주제 뽑기' : '주제 뽑기'}</button>
-        <span className={s.soft}>뽑지 않고 내 주제로 써도 됩니다.</span>
+        <button type="button" onClick={draw}>{topic ? '다른 질문 뽑기' : '질문 뽑기'}</button>
+        <span className={s.soft}>뽑지 않고 내가 받은 질문으로 써도 됩니다.</span>
       </div>
       <Board key={shape.key} shape={shape} topic={topic} />
     </div>
@@ -125,7 +125,7 @@ function Board({ shape, topic }: { shape: Shape; topic?: string }) {
   }
   function fillSample() {
     const x = EXAMPLES[sample];
-    update({ sentences: slots.map((sl) => (sl.field ? x[sl.field] : '')), checks: slots.map((sl) => CELL[sl.kind].checks.map(() => false)), picked: undefined });
+    update({ topic: x.q, sentences: slots.map((sl) => (sl.field ? x[sl.field] : '')), checks: slots.map((sl) => CELL[sl.kind].checks.map(() => false)), picked: undefined });
     setEditing(-1);
     setAsked(false);
     setReview(false);
@@ -154,13 +154,13 @@ function Board({ shape, topic }: { shape: Shape; topic?: string }) {
         <p className={s.sub}>{shape.name}</p>
         <select aria-label="예시 고르기" value={sample} onChange={(e) => setSample(Number(e.target.value))}>
           {EXAMPLES.map((x, i) => (
-            <option key={x.no} value={i}>{x.level} · {x.p}</option>
+            <option key={x.no} value={i}>{x.level} · {x.q}</option>
           ))}
         </select>
         <button type="button" className={s.quiet} onClick={fillSample}>예시로 채우기</button>
         <button type="button" className={s.quiet} onClick={clearAll}>모두 지우기</button>
       </div>
-      {rec.topic && <p className={s.topic}>주제 · <b>{rec.topic}</b></p>}
+      {rec.topic && <p className={s.topic}>질문 · <b>{rec.topic}</b></p>}
       <p className={s.beads}><Dots shape={shape} progress={open} /></p>
 
       <ol className={s.rows}>

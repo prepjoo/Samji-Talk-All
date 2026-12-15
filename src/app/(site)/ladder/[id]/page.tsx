@@ -25,6 +25,10 @@ export default async function LadderPage({ params }: { params: Promise<{ id: str
         <Code code={d.code} /> {d.name}
       </h1>
       <p className="lead">{d.what}</p>
+      <p className="soft">
+        문장 카드로 먼저 세워 본 사람이 이제 내 문장으로 쓰는 곳입니다. 어린이는{' '}
+        <Link href={d.id === 'build' ? '/dance/build' : '/dance/close'}>워드댄싱</Link>으로 먼저 해 보세요.
+      </p>
       <Ladder id={d.id} />
       <p>
         {next ? (

@@ -13,6 +13,9 @@ type Who = 'student' | 'teacher' | 'other';
 const IDLE = 60;
 const TALK = 30;
 
+// 불교·마음(B) 공은 감수를 마친 뒤에만 보입니다.
+const HAS_B = BOOTH_QS.some((x) => x.id.startsWith('B'));
+
 export default function Booth() {
   const [step, setStep] = useState<Step>('who');
   const [who, setWho] = useState<Who>('other');
@@ -143,10 +146,12 @@ export default function Booth() {
         <section className={s.panel}>
           <h2>질문 공 뽑기</h2>
           <p className={s.soft}>뽑은 공의 번호를 누르세요.</p>
-          <div className={s.sets}>
-            <button type="button" aria-pressed={set === 'M'} onClick={() => setSet('M')}>M 공</button>
-            <button type="button" aria-pressed={set === 'B'} onClick={() => setSet('B')}>B 공 (불교·마음)</button>
-          </div>
+          {HAS_B && (
+            <div className={s.sets}>
+              <button type="button" aria-pressed={set === 'M'} onClick={() => setSet('M')}>M 공</button>
+              <button type="button" aria-pressed={set === 'B'} onClick={() => setSet('B')}>B 공 (불교·마음)</button>
+            </div>
+          )}
           <div className={s.balls}>
             {list.map((x) => (
               <button key={x.id} type="button" onClick={() => pickBall(x)}>{Number(x.id.slice(2))}</button>

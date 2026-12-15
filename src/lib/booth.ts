@@ -5,7 +5,9 @@ import data from '../../content/speak.json';
 export type FrameId = 'P' | 'A' | 'C';
 export type BoothQ = { id: string; frame: FrameId; area: string; who: string; text: string; example: string[] };
 
-export const BOOTH_QS = data.questions2 as BoothQ[];
+// 감수 전인 영역(held.areas)은 빼고 내놓습니다. 30초 말하기도 이 목록을 씁니다.
+const HELD = new Set(data.held.areas);
+export const BOOTH_QS = (data.questions2 as BoothQ[]).filter((q) => !HELD.has(q.area));
 export const FRAMES = data.frames as { id: FrameId; name: string; code: number[]; when: string; heart: string; cells: { no: number; name: string; q: string; lead: string }[] }[];
 export const CHECKS = data.checks as Record<FrameId, { name: string; sides: { name: string; what: string }[]; ask: string }>;
 export const frameOf = (id: FrameId) => FRAMES.find((f) => f.id === id)!;

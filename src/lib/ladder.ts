@@ -25,7 +25,8 @@ type Field = 'p' | 'r' | 'e' | 'p2' | 'r2' | 'r3' | 'e2' | 'er2' | 'er3';
 export type Slot = { kind: CellKind; field?: Field; indent?: boolean };
 export type Shape = { key: string; group: 'build' | 'close'; name: string; desc: string; slots: Slot[] };
 
-// build: 1단계(주장 · 근거 · 증명을 하나씩 늘림). close: 2단계 첫째 코드(다시 주장으로 맺음)
+// build: 주장 · 근거 · 증명을 하나씩 늘림. close: 다시 주장으로 맺음.
+// 1·2단계는 문장 카드(워드댄싱)로 세우고, 내 문장으로 직접 쓰는 이 연습은 3단계에 둡니다(지침 8판, 2026-12-16).
 export const SHAPES: Shape[] = [
   { key: 'p', group: 'build', name: '주장 한 문장', desc: '내 생각을 한 문장으로', slots: [{ kind: 'P', field: 'p' }] },
   { key: 'pr', group: 'build', name: '주장에 근거 하나', desc: '왜 그런지 붙이기', slots: [{ kind: 'P', field: 'p' }, { kind: 'R', field: 'r' }] },
@@ -41,12 +42,12 @@ export const SHAPES: Shape[] = [
 ];
 
 export const TOPICS: string[] = data.topics;
-export const EXAMPLES = data.examples as (Record<Field, string> & { no: number; level: string })[];
+export const EXAMPLES = data.examples as (Record<Field, string> & { no: number; level: string; q: string })[];
 
 export type LadderId = 'build' | 'close';
 export const LADDERS: { id: LadderId; name: string; what: string; stage: string; code: number[] }[] = [
-  { id: 'build', name: '한 칸씩 쓰기 · 말 세우기', what: '주장 한 문장에서 시작해 근거와 증명을 하나씩 늘려 씁니다. 앞 칸을 마쳐야 다음 칸이 열립니다.', stage: '1단계', code: [1, 2, 3] },
-  { id: 'close', name: '한 칸씩 쓰기 · 네 칸으로 맺기', what: '주장, 근거, 증명을 쓰고 처음의 주장을 다른 말로 한 번 더 말하며 맺습니다.', stage: '2단계 · 첫째 코드', code: [1, 2, 3, 1] },
+  { id: 'build', name: '한 칸씩 쓰기 · 말 세우기', what: '주장 한 문장에서 시작해 근거와 증명을 하나씩 늘려 씁니다. 앞 칸을 마쳐야 다음 칸이 열립니다.', stage: '3단계 · 내 문장으로 써 보기', code: [1, 2, 3] },
+  { id: 'close', name: '한 칸씩 쓰기 · 네 칸으로 맺기', what: '주장, 근거, 증명을 쓰고 처음의 주장을 다른 말로 한 번 더 말하며 맺습니다.', stage: '3단계 · 내 문장으로 써 보기', code: [1, 2, 3, 1] },
 ];
 export const ladderById = (id: string) => LADDERS.find((l) => l.id === id);
 export const ladderParams = () => LADDERS.map((l) => ({ id: l.id }));

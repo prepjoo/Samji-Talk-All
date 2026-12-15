@@ -49,7 +49,7 @@ export default function Study({ id }: { id: StudyId }) {
             <button key={l} type="button" aria-pressed={level === l} onClick={() => { setLevel(l); setExIdx(0); }}>{l}</button>
           ))}
         </div>
-        {ex.title && <p className={s.topic}>주제 · {ex.title}</p>}
+        {ex.title && <p className={s.topic}>질문 · {ex.title}</p>}
         <dl className={s.rows}>
           {ex.rows.map((r, i) => (
             <div key={i}>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import data from '../../content/speak.json';
+import { BOOTH_QS } from '../lib/booth';
 import { loadCards, toCells, type ExpCard } from '../lib/expcard';
 import { addLog } from '../lib/log';
 import s from './speak.module.css';
@@ -17,10 +18,11 @@ const KEY = 'samji-all:speak-answers';
 const FRAMES = data.frames as { id: FrameId; name: string; code: number[]; when: string; heart: string; cells: { no: number; name: string; q: string; lead: string; avoid: string }[] }[];
 const CHECKS = data.checks as Record<FrameId, { name: string; sides: { name: string; what: string }[]; ask: string }>;
 type Q = { id: string; frame: FrameId; text: string; hint?: string; area?: string; who?: string; example?: string[]; trap?: string; trapWhy?: string };
-// 질문 묶음 둘: 면접 질문 스물네 개와, 생활과 일의 질문 서른여섯 개(예시 답 포함)
+// 질문 묶음 둘: 면접 질문과, 생활과 일의 질문(예시 답 포함). 감수 전인 영역은 뺍니다(lib/booth).
+const LIFE = BOOTH_QS as Q[];
 const SETS: { id: string; name: string; list: Q[] }[] = [
-  { id: 'job', name: '면접 질문 24', list: data.questions as Q[] },
-  { id: 'life', name: '생활과 일 질문 36', list: data.questions2 as Q[] },
+  { id: 'job', name: `면접 질문 ${data.questions.length}`, list: data.questions as Q[] },
+  { id: 'life', name: `생활과 일 질문 ${LIFE.length}`, list: LIFE },
 ];
 const QUESTIONS: Q[] = SETS.flatMap((x) => x.list);
 const AREAS = data.areas as Record<string, string>;

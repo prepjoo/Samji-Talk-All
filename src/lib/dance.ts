@@ -51,8 +51,8 @@ export function buildBoards(stepKey: number, level: Level): Board[] {
     .filter((s) => s.level === level)
     .map((s) => ({
       id: `${s.id}-${stepKey}`,
-      title: `주제 · ${s.topic}`,
-      sub: `${level} · ${step.name}`,
+      title: `질문 · ${s.q}`,
+      sub: `${s.topic} · ${level} · ${step.name}`,
       desc: step.desc,
       slots,
       cards: step.use.map((f) => ({ id: f, text: s.cards[f as Field], role: roles[f].role, group: roles[f].group })),
@@ -73,8 +73,8 @@ export function fourBoards(kind: 'first' | 'second' | 'third'): Board[] {
   const what = Object.fromEntries(f.labels.map((label, i) => [`c${i}`, `'${label}' 칸에 놓는 문장이에요.`]));
   const base: Board[] = data.four[kind].map((q) => ({
     id: q.id,
-    title: q.sit,
-    sub: '맞는 문장 넷을 골라 놓기',
+    title: `질문 · ${q.q}`,
+    sub: `${q.sit} · 맞는 문장 넷을 골라 놓기`,
     desc: q.desc,
     slots,
     cards: q.blocks.flatMap((b: { cell: number; right: string; trap?: string; why?: string }) => {
@@ -96,7 +96,7 @@ function lifeBoards(kind: 'first' | 'second' | 'third', slots: Slot[], what: Rec
     .filter((q) => q.id.startsWith('M-') && q.frame === LIFE_FRAME[kind])
     .map((q) => ({
       id: `life-${q.id}`,
-      title: q.text,
+      title: `질문 · ${q.text}`,
       sub: '생활과 일 문제 · 맞는 문장 넷을 골라 놓기',
       desc: `듣는 사람: ${q.who}. 문장 하나는 어느 칸에도 맞지 않습니다.`,
       slots,

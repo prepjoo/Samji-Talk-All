@@ -17,7 +17,7 @@ export const STUDY = data as unknown as Record<StudyId, {
 }>;
 export const STAGE: Record<StudyId, string> = { first: '2단계 · 첫째 코드', second: '1단계 · 2를 하나 더', third: '2단계 · 셋째 코드' };
 
-type Set = { topic: string; level: string; cards: Record<string, string> };
+type Set = { topic: string; q: string; level: string; cards: Record<string, string> };
 const SETS = dance.build.sets as Set[];
 
 export function examples(id: StudyId): Example[] {
@@ -25,7 +25,7 @@ export function examples(id: StudyId): Example[] {
     const s = STUDY.first;
     return SETS.map((x) => ({
       level: x.level,
-      title: x.topic,
+      title: x.q,
       rows: [x.cards.p, x.cards.r, x.cards.e, x.cards.p2].map((text, i) => ({ no: s.code[i], name: s.cells[i], text })),
     }));
   }
@@ -33,7 +33,7 @@ export function examples(id: StudyId): Example[] {
     // 주장과 이유는 워드댄싱의 주제 문장, 방법은 이 모듈의 문장 (앞의 열 주제)
     return data.second.how.map((h, i) => ({
       level: h.level,
-      title: SETS[i].topic,
+      title: SETS[i].q,
       rows: [
         { no: 1, name: '주장', text: SETS[i].cards.p },
         { no: 2, name: '근거 (왜)', text: SETS[i].cards.r },
@@ -44,6 +44,7 @@ export function examples(id: StudyId): Example[] {
   const s = STUDY.third;
   return data.third.examples.map((x) => ({
     level: x.level,
+    title: x.q,
     rows: x.rows.map((text, i) => ({ no: s.code[i], name: s.cells[i], text })),
     after: x.after,
   }));
