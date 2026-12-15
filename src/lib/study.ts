@@ -15,7 +15,7 @@ export const STUDY = data as unknown as Record<StudyId, {
   name: string; lead: string; code: number[]; cells: string[]; heads: string[]; modules: Module[];
   fixChoices?: string[]; fixNums?: number[]; fix?: Fix[];
 }>;
-export const STAGE: Record<StudyId, string> = { first: '2단계 · 첫째 코드', second: '2단계 · 둘째 코드', third: '2단계 · 셋째 코드' };
+export const STAGE: Record<StudyId, string> = { first: '2단계 · 첫째 코드', second: '1단계 · 2를 하나 더', third: '2단계 · 셋째 코드' };
 
 type Set = { topic: string; level: string; cards: Record<string, string> };
 const SETS = dance.build.sets as Set[];
@@ -35,9 +35,9 @@ export function examples(id: StudyId): Example[] {
       level: h.level,
       title: SETS[i].topic,
       rows: [
-        { no: 1, name: '주장 (무엇)', text: SETS[i].cards.p },
-        { no: 2, name: '이유 (왜)', text: SETS[i].cards.r },
-        { no: 2, name: '방법 (어떻게)', text: h.how },
+        { no: 1, name: '주장', text: SETS[i].cards.p },
+        { no: 2, name: '근거 (왜)', text: SETS[i].cards.r },
+        { no: 2, name: '근거 (어떻게)', text: h.how },
       ],
     }));
   }

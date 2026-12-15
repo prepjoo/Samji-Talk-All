@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BANNED = ['삼톡', '삼지 토크', '삼지 코드', '태극 체크', '태극 토크', '체크태극', '세 틀', '저울', '말뭉치', '글 뭉치', '파워넘버', '1234', 'AHWA', '卍', '나비 구조', '들머리', '용마루'];
+const BANNED = ['삼톡', '삼지 토크', '삼지 코드', '태극 체크', '태극 토크', '체크태극', '세 틀', '저울', '말뭉치', '글 뭉치', '파워넘버', '1234', '1-2-3-4', 'AHWA', '프랩', '체크카드', '卍', '나비 구조', '들머리', '용마루'];
 // '틀'은 '틀리다', '이틀'과 겹치므로 따로 봅니다.
 const FRAME = /(?<!이)틀(?![리렸린릴림])/; // '이틀'(두 날)은 뺍니다
 
@@ -54,11 +54,12 @@ for (const name of ['dance.json', 'games.json', 'ladder.json', 'aicheck.json', '
     });
 }
 
-// 창업자의 방(public/rooms-app)은 책과 짝이라 책의 글(서문, 삼장법사의 말)에 옛 낱말이 남아 있습니다(저자 결정 2026-12-13).
-// 그래서 낱말 전체를 보지 않고, 화면 이름이 바뀌었는지만 봅니다.
-for (const n of ['app.js', 'index.html']) {
+// 창업자의 방(public/rooms-app)도 지금의 낱말로 고쳐 씁니다(저자 2026-12-15). 화면 코드와 자료의 글을 모두 봅니다.
+// '틀'은 물건을 찍어 내는 틀(쇠틀, 레고 틀, 템플릿)처럼 본뜻으로 쓴 곳이 있어, 코드를 가리키던 꼴만 봅니다.
+const ROOM_WORDS = [...BANNED.filter((w) => w !== '1234'), '접시', '저울달기', 'BALANCE', '반박 카드', '결론(주장)', '증명(사례)', '세 가지 틀', '틀마다', '①', '②', '③', '④'];
+for (const n of ['app.js', 'data.js', 'practice.js', 'edit.js', 'index.html']) {
   const t = readFileSync(join(root, 'public', 'rooms-app', n), 'utf8');
-  for (const w of ['저울달기', '저울에 달기', 'BALANCE', "'틀 미정'", '결론(주장)', '증명(사례)']) if (t.includes(w)) report(`rooms-app/${n}`, w, '화면 이름이 옛 말로 남음');
+  for (const w of ROOM_WORDS) if (t.includes(w)) report(`rooms-app/${n}`, w, '옛 말이 남음');
 }
 
 // 대장의 짜임 검사

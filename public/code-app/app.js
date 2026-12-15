@@ -1,26 +1,27 @@
 {
 const PKS=['P1','R','E','P2'];
-const PSL={P1:{name:'주장',q:'무엇을 만들까?',c:'var(--red)'},R:{name:'근거',q:'누가, 왜 쓸까?',c:'var(--blue)'},E:{name:'증명',q:'예를 들면 어떻게 될까?',c:'var(--green)'},P2:{name:'다시 주장',q:'언제 성공일까?',c:'var(--red)'}};
+const PSL={P1:{name:'주장',q:'무엇을 만들까?',c:'var(--red)'},R:{name:'근거',q:'누가, 왜 쓸까?',c:'var(--blue)'},E:{name:'증명',q:'예를 들면 어떻게 될까?',c:'var(--green)'},P2:{name:'다시 주장',q:'그래서 무엇을 만들까? (다른 말로 한 번 더)',c:'var(--red)'}};
 const WHS=[
  {id:'prep',verb:'만들어 줘',steps:['주장','근거','증명','다시 주장'],name:'첫째 코드',en:'1-2-3-1',desc:'AI에게 만들고 싶은 앱의 기능을 설명하는 방법',order:'주장 → 근거 → 증명 → 다시 주장',open:true},
  {id:'awha',verb:'고쳐 줘',steps:['행동','이유','방법','다시 행동'],name:'둘째 코드',en:'1-2-2-1',desc:'AI에게 만든 앱을 고치게 하는 방법',order:'행동 → 이유 → 방법 → 다시 행동',open:true},
  {id:'crib',verb:'뭘 만들까',steps:['문제 상황','손실','아이디어','이익'],name:'셋째 코드',en:'3-2-1-2',desc:'AI에게 어떤 앱을 만들어야 하는지 설명하는 방법',order:'문제 상황 → 손실 → 아이디어 → 이익',open:true}
 ];
 const SIZE={'일곱 살 동생':'dong','동생이':'dong','할머니':'halmeoni','할머니가':'halmeoni'};
-const WHY={P1:'무엇을 만들지가 없어요.',R:'누가, 왜 쓰는지가 없어요.',E:'무엇이 몇 개, 어떻게 되는지가 없어요.',P2:'언제 성공인지 기준이 없어요.'};
+const WHY={P1:'무엇을 만들지가 없어요.',R:'누가, 왜 쓰는지가 없어요.',E:'무엇이 몇 개, 어떻게 되는지가 없어요.',P2:'처음의 주장을 다시 말하지 않고 다른 것을 시켰어요.'};
 const MISS={
  P1:'첫 줄에 무엇을 만들지가 없어서, 엉뚱하게 양말 정리 앱이 만들어졌어요.',
  R:'누가 쓰는지가 없어서 거인용처럼 버튼이 화면보다 크게 만들어졌어요.',
  E:'예를 들어 어떻게 되는지가 없어서, 양말·돌멩이 같은 아무거나 들어갔어요.',
- P2:'언제 성공인지가 없어서, 끝나지 않고 계속 만드는 중이에요.'
+ P2:'마지막에 주장을 다시 말하지 않아서, 무엇을 만들던 중인지 잊고 계속 만드는 중이에요.'
 };
+const ORD=n=>['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째'][n-1]||n+'번째';
 const parseSeg=t=>t.split(/(\{[a-z]+\})/).filter(Boolean).map(x=>/^\{[a-z]+\}$/.test(x)?{b:x.slice(1,-1)}:x);
 function hashSort(arr,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;return arr.map(x=>{h=(h*1103515245+12345)>>>0;return [h,x]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 const QS=DATA.map((m,mi)=>{
   const tt=m.tt||'아무거나 뽑기',tp=m.tp||['구름','양말 노래','코끼리 재채기'];
   const eSay=m.kind==='quiz'?'문제 수가 없어서 문제가 천 개나 생겼어요.':m.kind==='check'?'무엇을 할지가 없어서 할 일이 백 개나 생겼어요.':'얼마나, 어떻게가 없어서 버튼이 백 개나 생겼어요.';
-  const say={P1:`무엇을 만들지 분명하지 않아서, 엉뚱하게 '${tt}' 앱이 만들어졌어요.`,R:'누가 쓰는지가 없어서 글자와 버튼이 개미 크기로 만들어졌어요.',E:eSay,P2:'성공 기준이 없어서 시키지 않은 노래 부르기와 날씨 보기가 붙었어요.'};
-  const pair={P1:m.P,R:[m.R[0],(mi%2?'왜냐하면 ':'')+m.R[1]],E:[m.E[0],['','예를 들면 ','구체적으로 말하면 '][mi%3]+m.E[1]],P2:m.Z},ids={P1:['a','e'],R:['f','b'],E:['c','g'],P2:['h','d']};
+  const say={P1:`무엇을 만들지 분명하지 않아서, 엉뚱하게 '${tt}' 앱이 만들어졌어요.`,R:'누가 쓰는지가 없어서 글자와 버튼이 개미 크기로 만들어졌어요.',E:eSay,P2:'마지막에 다른 것을 시켜서, 시키지 않은 노래 부르기와 날씨 보기가 붙었어요.'};
+  const pair={P1:m.P,R:[m.R[0],(mi%2?'왜냐하면 ':'')+m.R[1]],E:[m.E[0],['','예를 들면 ','구체적으로 말하면 '][mi%3]+m.E[1]],P2:[`그러니까 내가 바라는 건 ${m.title} 앱이야.`,m.Z[1]]},ids={P1:['a','e'],R:['f','b'],E:['c','g'],P2:['h','d']};
   const blocks=[];
   for(const k of PKS){
     blocks.push({id:ids[k][0],k,ok:1,seg:parseSeg(pair[k][0])});
@@ -217,7 +218,7 @@ function renderStack(){
     const b=byId(id);
     const pre=shown?(bad.has(i+1)?'<span class="bugpill">버그</span>':'<span class="okpill">OK</span>'):'';
     const tag=shown?` <span class="tag k-${b.k}">${tagOf(b)}</span>`:'';
-    return `<div class="blk${bad.has(i+1)?' bug':''}" data-id="${id}"><span class="ln">${i+1}</span>${pre}${segHTML(b,true)}${tag}<span class="btns"><button type="button" data-up="${i}" aria-label="${i+1}번째 줄 위로">▲</button><button type="button" data-out="${i}" aria-label="${i+1}번째 줄 빼기">×</button></span></div>`;
+    return `<div class="blk${bad.has(i+1)?' bug':''}" data-id="${id}"><span class="ln">${i+1}</span>${pre}${segHTML(b,true)}${tag}<span class="btns"><button type="button" data-up="${i}" aria-label="${ORD(i+1)} 줄 위로">▲</button><button type="button" data-out="${i}" aria-label="${ORD(i+1)} 줄 빼기">×</button></span></div>`;
   }).join(''):'<div class="hole">여기에 문장 블록을 붙이세요</div>';
 }
 function renderPara(){
@@ -327,13 +328,13 @@ function run(){
   const st={},bugs=[];
   KS.forEach((k,i)=>{
     const n=i+1,q=SL[k].q,id=S[i];
-    if(!id){st[k]='empty';bugs.push({line:n,type:'빠진 줄',msg:`${n}번째 줄이 비어 있어요. 이 줄에는 '${q}'의 답이 들어가요.`});return}
+    if(!id){st[k]='empty';bugs.push({line:n,type:'빠진 줄',msg:`${ORD(n)} 줄이 비어 있어요. 이 줄에는 '${q}'의 답이 들어가요.`});return}
     const b=byId(id);
-    if(b.k!==k){st[k]='mis';bugs.push({line:n,type:'순서',msg:`${n}번째 줄에는 '${q}'의 답이 와야 해요. 이 문장은 '${SL[b.k].q}'의 답이에요.`});return}
-    if(!b.ok){st[k]='trap';bugs.push({line:n,type:'함정 문장',msg:`${n}번째 줄 "${segText(b)}"는 함정 문장이에요. ${b.why}`});return}
+    if(b.k!==k){st[k]='mis';bugs.push({line:n,type:'순서',msg:`${ORD(n)} 줄에는 '${q}'의 답이 와야 해요. 이 문장은 '${SL[b.k].q}'의 답이에요.`});return}
+    if(!b.ok){st[k]='trap';bugs.push({line:n,type:'함정 문장',msg:`${ORD(n)} 줄 "${segText(b)}"는 함정 문장이에요. ${b.why}`});return}
     st[k]='ok';
   });
-  for(let i=4;i<S.length;i++)bugs.push({line:i+1,type:'남는 줄',msg:`${i+1}번째 줄은 남는 줄이에요. 이 코드는 네 줄이면 충분해요.`});
+  for(let i=4;i<S.length;i++)bugs.push({line:i+1,type:'남는 줄',msg:`${ORD(i+1)} 줄은 남는 줄이에요. 이 코드는 네 줄이면 충분해요.`});
   if(Q.wh==='awha')return awRun(st,bugs);
   if(Q.wh==='crib')return crRun(st,bugs);
   const trapOf=k=>byId(S[KS.indexOf(k)]);
@@ -484,7 +485,7 @@ function renderMeter(r){
   $('score').innerHTML=r?`${r.bugs.length}<small>버그</small>`:'–';
   $('segs').innerHTML=KS.map((k,i)=>{
     const s=r?r.st[k]:'';
-    return `<div class="seg ${s==='ok'?'ok':s?'on':''}">${i+1}번째 줄<br>${{ok:'통과',empty:'빠짐',mis:'순서',trap:'함정','':''}[s]}</div>`;
+    return `<div class="seg ${s==='ok'?'ok':s?'on':''}">${ORD(i+1)} 줄<br>${{ok:'통과',empty:'빠짐',mis:'순서',trap:'함정','':''}[s]}</div>`;
   }).join('');
 }
 function renderLog(){$('log').innerHTML=LOG.length?LOG.slice(-10).map(x=>`<li>${esc(x)}</li>`).join(''):'<li>아직 없음</li>'}

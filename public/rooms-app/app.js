@@ -16,10 +16,10 @@ var FORMS = {
     cells: { elem: ['문제 상황', '손실', '아이디어', '이익'], ms: ['문제 상황', '손실', '아이디어', '이익'] }, starts: ['지금', '그대로 두면', '그래서', '그러면'],
     check: { elem: '내 손실 칸에 듣는 사람이 잃는 것이 있어요', ms: '손실 칸에 듣는 사람이 잃는 것이 사실 그대로 있다' } }
 };
-var LV = { elem: { ko: '초급', act: '고르고 말하기' }, ms: { ko: '중급', act: '반박에 답하기' } };
+var LV = { elem: { ko: '초급', act: '고르고 말하기' }, ms: { ko: '중급', act: '반론에 답하기' } };
 var STEPS = [['read', '읽기'], ['find', '찾고 견주기'], ['weigh', '균형체크'], ['speak', '말하기'], ['keep', '남기기']], NS = STEPS.length;
 function doneN(st) { var n = 0; STEPS.forEach(function (x) { if (st && st.done && st.done[x[0]]) n++; }); return n; }
-var NUM = ['①', '②', '③', '④'];
+var NUM = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ'];
 
 /* ---------- 기록 ---------- */
 var S; try { S = JSON.parse(localStorage.getItem('b3-v1')) || {}; } catch (e) { S = {}; }
@@ -63,23 +63,23 @@ function lookup(lv, pg) {
   return null;
 }
 
-/* ---------- 저울 체험 ---------- */
+/* ---------- 균형체크 체험 ---------- */
 var DEMOS = [
-  { form: 'prep', said: '“우리 반 급식은 맛없어.”', L: ['', '반찬이 사흘째 같았다.'], R: ['맛없다.', '맛없다.'], before: '“그건 네 생각이지.”', after: '“사흘째였구나. 그건 몰랐네.”', m0: '사실 접시가 비었네. 듣는 사람은 생각만 듣고 넘길 걸세.', m1: '두 접시가 다 찼네. 생각은 주장 칸에, 사실은 증명 칸에 놓으면 프렙이 된다네.' },
+  { form: 'prep', said: '“우리 반 급식은 맛없어.”', L: ['', '반찬이 사흘째 같았다.'], R: ['맛없다.', '맛없다.'], before: '“그건 네 생각이지.”', after: '“사흘째였구나. 그건 몰랐네.”', m0: '사실 쪽이 비어 있네. 듣는 사람은 생각만 듣고 넘길 걸세.', m1: '두 쪽이 다 있네. 생각은 주장 칸에, 사실은 증명 칸에 놓으면 프렙이 된다네.' },
   { form: 'aha', said: '“강아지랑 산책하면 기분이 좋아진대요. 강아지를 키우면 좋겠어요.”', L: ['강아지와 산책하면 기분이 좋아진다.', '강아지와 산책하면 기분이 좋아진다.'], R: ['', '이번 토요일 아침 10시에 동물 보호소에 같이 가 주세요.'], before: '“그렇구나, 알았어.”', after: '“토요일 10시? 좋아, 같이 가 보자.”', m0: '알아듣기는 했지만 할 일이 없네. 말이 이해에서 멈췄다네.', m1: '무엇을, 언제 할지가 올라갔네. 이제 사람이 움직인다네.' },
-  { form: 'crib', said: '“쓰레기통을 큰 걸로 바꿔 주세요.”', L: ['', '쓰레기통이 점심마다 넘쳐서 청소가 날마다 10분씩 늦게 끝나요.'], R: ['', '큰 통으로 바꾸면 청소가 제시간에 끝나요.'], before: '“지금 것도 괜찮은데?”', after: '“10분씩이나? 그럼 바꿔 보자.”', m0: '두 접시가 모두 비었네. 듣는 사람은 이것이 왜 문제인지 모른다네.', m1: '잃는 것으로 귀를 열고, 얻는 것으로 마음을 움직였네. 잃는 것은 사실 그대로만 말하시게.' }
+  { form: 'crib', said: '“쓰레기통을 큰 걸로 바꿔 주세요.”', L: ['', '쓰레기통이 점심마다 넘쳐서 청소가 날마다 10분씩 늦게 끝나요.'], R: ['', '큰 통으로 바꾸면 청소가 제시간에 끝나요.'], before: '“지금 것도 괜찮은데?”', after: '“10분씩이나? 그럼 바꿔 보자.”', m0: '두 쪽이 모두 비어 있네. 듣는 사람은 이것이 왜 문제인지 모른다네.', m1: '잃는 것으로 귀를 열고, 얻는 것으로 마음을 움직였네. 잃는 것은 사실 그대로만 말하시게.' }
 ];
 var demoOn = {};
 function demo(i) {
   var d = DEMOS[i], f = FORMS[d.form], on = demoOn[i] ? 1 : 0;
   return '<div class="blk pgame ' + d.form + '">' + ghead(f.scale + ' 균형체크') + '<div class="sit"><h3>' + d.said + '</h3></div>' +
     '<div class="pans">' + panBox(f, 0, d.L[on]) + panBox(f, 1, d.R[on]) + '</div><p class="cap">' + f.pans[0] + '은 ' + f.panNote[0] + ', ' + f.pans[1] + '은 ' + f.panNote[1] + '.</p><div class="hear"><b>듣는 사람</b>' + (on ? d.after : d.before) + '</div>' + monk(on ? d.m1 : d.m0) +
-    '<div class="row"><button class="btn sm" data-act="demo" data-i="' + i + '" data-v="1"' + (on ? ' disabled' : '') + '>빈 접시 채우기</button><button class="btn ghost sm" data-act="demo" data-i="' + i + '" data-v="0">처음으로</button></div></div>';
+    '<div class="row"><button class="btn sm" data-act="demo" data-i="' + i + '" data-v="1"' + (on ? ' disabled' : '') + '>빈 쪽 채우기</button><button class="btn ghost sm" data-act="demo" data-i="' + i + '" data-v="0">처음으로</button></div></div>';
 }
 
 /* ---------- 홈 ---------- */
 var STEPDESC = { elem: ['내 생각을 먼저 적고 장면을 읽어요', '블록으로 네 칸을 찾고, 삼장법사의 네 칸과 견주어요', '균형체크로 살피고, 고른 것과 버린 것을 봐요', '내 아이디어를 네 칸으로 30초 말해요', '경험카드에 남겨 다음에 꺼내 써요'],
-  ms: ['내 선택지를 스스로 만들고 거절의 장면을 읽는다', '네 칸과 반론을 찾고, 삼장법사의 네 칸과 견준다', '균형체크로 살피고 반론을 올린다', '가장 센 반론을 고르고 1분 말한 뒤 30초로 답한다', '반박 카드에 짐작한 반론과 받은 질문을 남긴다'] };
+  ms: ['내 선택지를 스스로 만들고 거절의 장면을 읽는다', '네 칸과 반론을 찾고, 삼장법사의 네 칸과 견준다', '균형체크로 살피고 반론을 올린다', '가장 센 반론을 고르고 1분 말한 뒤 30초로 답한다', '경험카드에 짐작한 반론과 받은 질문을 남긴다'] };
 function door(lv, q, what, meta) {
   return '<a class="door lv-' + lv + '" href="#/' + lv + '"><span class="dk">' + LV[lv].ko + '</span><span class="dq">' + q + '</span><span class="dw">' + what + '</span><span class="dm">' + meta + '</span><span class="dgo">' + LV[lv].ko + ' 시작하기 →</span></a>';
 }
@@ -88,7 +88,7 @@ function home() {
   return '<div class="wrap hero"><div class="txt"><div class="kick">삼지작법으로 창업자처럼 말하기</div><h1>답은 AI가 씁니다.<br>“그래서요?”에는<br>누가 답합니까?</h1>' +
     '<p>자료 조사와 과제는 AI로 5분이면 끝납니다. 그런데 마주 앉아 생각을 물으면 묵묵부답입니다. <b>창업자의 방</b>에서는 답을 찾지 않습니다. 삼지작법으로 내 생각을 내 말로 만드는 연습을 합니다.</p>' +
     '<div class="cta">' + (last ? '<a class="btn" href="#/room/' + last.id + '">' + h(last.short) + '의 방 이어 하기</a>' : '') + '<a class="btn' + (last ? ' ghost' : '') + '" href="#doors">창업자처럼 말하기</a></div></div>' +
-    '<div class="pic"><img class="solo" src="img/samjang.png" alt="양팔저울을 든 삼장법사"></div></div>' +
+    '<div class="pic"><img class="solo" src="img/samjang.png" alt="삼장법사"></div></div>' +
     '<section class="wrap sec" id="doors"><h2>창업자처럼 말하기</h2><p class="lead">세상을 바꾼 창업자도 처음에는 한 사람 앞에서 자기 생각을 말해야 했습니다. 그 장면을 읽고, 같은 코드로 내 생각을 말해 봅니다.</p><div class="doors">' +
     door('elem', '“왜 그렇게 생각해?”', '둘 중 하나를 고르는 건 쉽습니다. 까닭을 대는 순간부터가 말하기입니다. 고르고, 까닭을 붙여, 30초로 말합니다.', '초등 고학년부터 · 창업자 ' + D.order.filter(function (id) { return D.rooms[id].level === 'elem'; }).length + '명') +
     door('ms', '“그건 아니지 않아?”', '준비한 말은 누구나 합니다. 준비하지 않은 질문 앞에서 말이 갈립니다. 가장 센 반론을 미리 불러 놓고 30초로 답합니다.', '중·고등학생부터 · 창업자 ' + D.order.filter(function (id) { return D.rooms[id].level === 'ms'; }).length + '명 (1부)') + '</div></section>' +
@@ -96,7 +96,7 @@ function home() {
 }
 function levelPage(lv) {
   var ms = lv === 'ms', rooms = D.order.map(function (id) { return D.rooms[id]; }).filter(function (r) { return r.level === lv; }), last = lastRoom();
-  var head = ms ? ['중급 · 반박에 답하기', '“그건 아니지 않아?”<br>진짜 말하기는<br>여기서 시작된다', '발표를 잘 마쳤는데 한 친구가 손을 든다. 그 한마디에 말이 멈춘다. 중급은 창업자가 반대와 거절을 받은 장면을 읽고, 내 주장에 올 가장 센 반론에 답하는 연습을 한다.']
+  var head = ms ? ['중급 · 반론에 답하기', '“그건 아니지 않아?”<br>진짜 말하기는<br>여기서 시작된다', '발표를 잘 마쳤는데 한 친구가 손을 든다. 그 한마디에 말이 멈춘다. 중급은 창업자가 반대와 거절을 받은 장면을 읽고, 내 주장에 올 가장 센 반론에 답하는 연습을 한다.']
     : ['초급 · 고르고 말하기', '30초면 돼요.<br>고르고, 까닭을 붙여,<br>내 말로', '세상을 바꾼 창업자도 처음에는 한 사람 앞에서 자기 생각을 말해야 했어요. 그 장면을 네 칸으로 읽고, 내 아이디어를 30초로 말해 봐요.'];
   var forms = ['prep', 'aha', 'crib'].map(function (k) { var f = FORMS[k], list = rooms.filter(function (r) { return r.form === k; });
     return '<div class="fsec ' + k + '"><div class="fhead"><img src="img/' + f.icon + '_icon.png" alt=""><div><div class="fn">' + f.ko + '</div><div class="fq">' + f.ask + '</div></div></div>' +
@@ -106,8 +106,8 @@ function levelPage(lv) {
   return subhead('lv-' + lv, '<b>' + LV[lv].ko + '</b>', '<span class="lvb">' + LV[lv].ko + '</span>' + q + (ms ? '에 답한다' : '에 답해요'), head[2],
       [['rooms', '방 고르기'], ['walk', '다섯 걸음'], ['#/book', '책에서 왔어요', 'link'], ['#/guide', '책을 펴기 전에', 'link']], extra) +
     '<section class="wrap sec lv-' + lv + '" id="rooms" style="padding-top:36px"><h2>창업자처럼 말하기</h2><p class="lead">' + (ms ? '듣는 사람이 속으로 묻는 질문에 따라 코드가 달라진다. 방 하나를 골라 들어간다.' : '듣는 사람이 속으로 묻는 질문에 따라 말하는 순서가 달라져요. 방 하나를 골라 들어가요.') + '</p>' + forms + '</section>' +
-    '<section class="wrap sec lv-' + lv + '" id="walk"><h2>창업자 한 명, 다섯 걸음</h2>' + (ms ? '<div class="duo2">' + monk('나는 묻고 저울에 달 터이니, 반대쪽 접시는 원효대사께 맡기겠네.') + won('나는 답을 주지 않네. 자네의 주장을 거울에 비춰 볼 뿐일세.') + '</div>' : '') + '<ol class="walk">' + STEPDESC[lv].map(function (t, i) { return '<li><b>' + STEPS[i][1] + '</b><span>' + t + '</span></li>'; }).join('') + '</ol></section>' +
-    '<section class="wrap sec"><div class="strip"><a href="#/scale' + (ms ? '/ms' : '') + '"><b>균형체크 연습</b><span>' + (ms ? '반대쪽 접시에 답을 올리는 연습' : '방에 들어가기 전에 균형체크부터') + '</span></a><a href="#/factory' + (ms ? '/ms' : '') + '"><b>논리공장</b><span>' + (ms ? '네 칸과 반론에 답하는 한 칸 조립' : '블록으로 네 칸 조립하기') + '</span></a><a href="#/' + (ms ? 'elem' : 'ms') + '"><b>' + (ms ? '초급으로' : '중급으로') + '</b><span>' + (ms ? '“왜 그렇게 생각해?”에 답하기' : '“그건 아니지 않아?”에 답하기') + '</span></a></div></section>';
+    '<section class="wrap sec lv-' + lv + '" id="walk"><h2>창업자 한 명, 다섯 걸음</h2>' + (ms ? '<div class="duo2">' + monk('나는 묻고 빈 쪽을 살필 터이니, 반론은 원효대사께 맡기겠네.') + won('나는 답을 주지 않네. 자네의 주장을 거울에 비춰 볼 뿐일세.') + '</div>' : '') + '<ol class="walk">' + STEPDESC[lv].map(function (t, i) { return '<li><b>' + STEPS[i][1] + '</b><span>' + t + '</span></li>'; }).join('') + '</ol></section>' +
+    '<section class="wrap sec"><div class="strip"><a href="#/scale' + (ms ? '/ms' : '') + '"><b>균형체크 연습</b><span>' + (ms ? '받은 반론에 답하는 연습' : '방에 들어가기 전에 균형체크부터') + '</span></a><a href="#/factory' + (ms ? '/ms' : '') + '"><b>논리공장</b><span>' + (ms ? '네 칸을 조립하고 반론에 답하기' : '블록으로 네 칸 조립하기') + '</span></a><a href="#/' + (ms ? 'elem' : 'ms') + '"><b>' + (ms ? '초급으로' : '중급으로') + '</b><span>' + (ms ? '“왜 그렇게 생각해?”에 답하기' : '“그건 아니지 않아?”에 답하기') + '</span></a></div></section>';
 }
 function lastRoom() { var best = null, t = 0; for (var id in S.rooms) { var r = S.rooms[id]; if (D.rooms[id] && r.at > t && doneN(r) < NS) { t = r.at; best = D.rooms[id]; } } return best; }
 function nextStep(id) { var d = rs(id).done; for (var i = 0; i < NS; i++) if (!d[STEPS[i][0]]) return STEPS[i][0]; return 'keep'; }
@@ -149,7 +149,7 @@ function room(id, step) {
 function stepRead(r, st, f, C, ms, T) {
   var pre;
   if (ms) {
-    pre = '<p>' + h(r.pre.q) + '</p><p class="small mute">보기는 주지 않는다. 내 선택지를 직접 만든다.</p>' + [0, 1, 2].map(function (i) { return fld(NUM[i] + ' 내 선택지', 'pre.opts.' + i, '', 1); }).join('') + fld('나는 무엇을 고르는가', 'pre.pick', '예: 나는 ②번을 고른다.', 1) + fld('왜냐하면', 'pre.why', '');
+    pre = '<p>' + h(r.pre.q) + '</p><p class="small mute">보기는 주지 않는다. 내 선택지를 직접 만든다.</p>' + [0, 1, 2].map(function (i) { return fld(NUM[i] + ' 내 선택지', 'pre.opts.' + i, '', 1); }).join('') + fld('나는 무엇을 고르는가', 'pre.pick', '예: 나는 ㄴ을 고른다.', 1) + fld('왜냐하면', 'pre.why', '');
   } else if (r.pre && r.pre.options.length) {
     var pick = gp(st, 'pre.pick');
     pre = '<p>' + h(r.pre.q) + '</p><p class="small mute">정답은 없어요. 떠오르는 대로 한두 줄이면 돼요.</p><div class="radio" role="radiogroup" aria-label="내 선택">' + r.pre.options.map(function (o, i) { return '<label><input type="radio" name="prepick" data-k="pre.pick" value="' + h(o) + '"' + (pick === o ? ' checked' : '') + '>' + h(o) + '</label>'; }).join('') + '</div>' + fld('나는 이렇게 생각해. 왜냐하면', 'pre.why', '');
@@ -164,7 +164,7 @@ function stepRead(r, st, f, C, ms, T) {
     '<div class="blk tint"><h2>읽기 전에</h2>' + pre + '</div>' +
     (r.words.length ? '<div class="words"><b class="fc">미리 알아 두기</b>　' + r.words.map(function (w) { return '<b>' + h(w[0]) + '</b> ' + h(w[1]); }).join(' · ') + '</div>' : '') +
     '<div class="story">' + r.story.map(function (s, i) { return '<div class="scene"><h3>' + (i + 1) + '. ' + h(s.title) + '</h3><p>' + s.text + '</p></div>'; }).join('') + '</div>' +
-    (ms ? '<div class="blk wonb won"><h2>반대쪽 접시 · 받은 반론과 대답</h2><div class="scroll" style="border:0;padding:0;background:transparent"><table><tr><th>반론</th><th>누가</th><th>내놓은 것</th><th>답한 칸</th></tr>' + r.rebuts.map(function (b) { return '<tr><td>' + h(b[0]) + '</td><td>' + h(b[1]) + '</td><td>' + h(b[2]) + '</td><td>' + h(b[3]) + '</td></tr>'; }).join('') + '</table></div></div>' : '') +
+    (ms ? '<div class="blk wonb won"><h2>받은 반론과 대답</h2><div class="scroll" style="border:0;padding:0;background:transparent"><table><tr><th>반론</th><th>누가</th><th>내놓은 것</th><th>답한 칸</th></tr>' + r.rebuts.map(function (b) { return '<tr><td>' + h(b[0]) + '</td><td>' + h(b[1]) + '</td><td>' + h(b[2]) + '</td><td>' + h(b[3]) + '</td></tr>'; }).join('') + '</table></div></div>' : '') +
     (r.timeline.length ? '<div><b>한눈에 보는 이야기</b><div class="tl" style="margin-top:14px">' + r.timeline.map(function (t) { return '<div><b>' + h(t[0]) + '</b>' + h(t[1]) + '</div>'; }).join('') + '</div></div>' : '') +
     (r.know ? '<div class="blk tint"><h2 class="fc">지식 상자 · ' + h(r.know[0]) + '</h2><p style="font-size:15px">' + h(r.know[1]) + '</p></div>' : '') +
     (r.talk.length ? '<div class="blk"><h2 style="color:var(--aha)">' + T('함께 이야기해요', '함께 이야기하자') + '</h2><ul style="margin:0;padding-left:20px;font-size:15px">' + r.talk.map(function (t) { return '<li>' + h(t) + '</li>'; }).join('') + '</ul></div>' : '');
@@ -216,7 +216,7 @@ function stepWeigh(r, st, f, C, ms, T) {
   var ansL = '', ansR = ''; r.sift.forEach(function (s, i) { if (s.left) ansL += NUM[i]; else ansR += NUM[i]; });
   var done = nL + nR === 4;
   var ch = r.choose, qn = ms ? [h(r.short) + '의 고른 길과 버린 길은 무엇인가?', '고른 길 때문에 잃은 것, 버린 길을 골랐다면 잃었을 것은 무엇인가? 그 손실은 사실인가, 짐작인가?'] : [h(r.short) + '의 고른 길과 버린 길은 무엇인가요?', '버린 길을 골랐다면 누가 무엇을 잃었을까요?', '나라면 어떤 기준으로 고르겠어요?'];
-  return '<div><h1>' + T('균형체크', '균형체크와 반론') + '</h1><p class="lead">' + T('저울은 점수를 매기지 않아요. 말 속에 엉겨 붙은 것을 갈라내요. 네 문장을 알맞은 접시에 올려 봐요.', '네 문장을 ' + f.scale + ' 저울에 달고, 저울 옆 반대쪽 접시에 받은 반론을 올린다. 저울은 점수를 매기지 않는다.') + '</p></div>' +
+  return '<div><h1>' + T('균형체크', '균형체크와 반론') + '</h1><p class="lead">' + T('균형체크는 점수를 매기지 않아요. 먼저 가르고, 그다음 둘 다 있는지 봐요. 네 문장이 어느 쪽인지 골라 봐요.', '네 문장을 ' + f.scale + '(으)로 가르고 둘 다 있는지 본다. 그다음 받은 반론을 대어 본다. 균형체크는 점수를 매기지 않는다.') + '</p></div>' +
     (r.monk ? monk(h(r.monk)) : '') +
     '<div class="blk"><div class="row" style="justify-content:space-between"><h2>' + f.scale + ' 균형체크</h2><span class="small" style="font-weight:700" role="status">' + f.pans[0] + ' ' + nL + ' · ' + f.pans[1] + ' ' + nR + ' · 남은 문장 ' + (4 - nL - nR) + '</span></div><p class="small mute">' + f.pans[0] + ': ' + f.panNote[0] + ' / ' + f.pans[1] + ': ' + f.panNote[1] + '</p>' + rows +
     (done ? '<div class="ans"><b>책의 답과 견주기.</b> 책은 ' + f.pans[0] + ' ' + ansL + ', ' + f.pans[1] + ' ' + ansR + '로 두었' + T('어요', '다') + '. ' + h(r.siftNote || '') + ' ' + T('내 답과 다르면 왜 다른지 이야기해 보세요.', '내 답이 다르면 왜 다른지 따져 보자.') + '</div>' : '') + '</div>' +
@@ -231,7 +231,7 @@ function stepSpeak(r, st, f, C, ms, T) {
     one = '<div class="blk"><h2>첫째, 내 주장을 먼저 한 줄로 세운다</h2><p class="small">인공지능에게 묻기 전에 내 주장을 먼저 정한다. 내 생각이 먼저 있어야 받은 반론을 고르고 버릴 기준이 생긴다.</p>' + fld('내 주장', 'speak.idea', '') + '</div>' +
       '<div class="blk wonb won">' + won(h(r.wonhyo[1])) + '<h2>둘째, 반론 세 가지를 받는다</h2><p class="small">예시: “‘우리 학교 도서관은 점심시간에도 열어야 한다’는 주장에 나올 수 있는 반론 세 가지를 알려 줘.” 받은 반론도 사실인지 따져 본다. 만 13세 미만이면 보호자와 함께 묻는다.</p>' + [0, 1, 2].map(function (i) { return fld(NUM[i] + ' 반론', 'speak.ai.' + i, '', 1); }).join('') +
       '<h2>셋째, 가장 센 반론 하나를 고른다</h2>' + fld('가장 센 반론', 'speak.pick', '', 1) + fld('고른 까닭 (듣는 사람이 실제로 걱정하는 것인가? 사실에 기댄 반론인가?)', 'speak.drop', '') + '</div>' +
-      '<div class="blk"><h2>넷째, ' + f.ko + ' 네 칸에 반론에 답하는 한 칸을 더한다</h2>' + cellsIn + '<div class="won">' + fld('<span style="color:var(--won)">반론에 답</span>', 'speak.cells.4', '') + '</div><div class="row"><button class="btn ghost sm" data-act="copy">내 글 복사하기</button><span class="small mute" id="copy-msg" role="status"></span></div></div>';
+      '<div class="blk"><h2>넷째, ' + f.ko + ' 네 칸을 쓰고, 반론에 한 번 더 답한다</h2><p class="small">반론에 답하는 말은 코드의 칸이 아니다. 네 칸으로 말을 세운 뒤에 받는 꼬리질문에 답하는 말이다.</p>' + cellsIn + '<div class="won">' + fld('<span style="color:var(--won)">반론에 답</span>', 'speak.cells.4', '') + '</div><div class="row"><button class="btn ghost sm" data-act="copy">내 글 복사하기</button><span class="small mute" id="copy-msg" role="status"></span></div></div>';
   } else {
     one = '<div class="blk"><h2>첫째, 아이디어를 골라요</h2><p class="small">먼저 내 아이디어를 한 줄 적어요. 그다음 인공지능에게 아이디어 세 가지를 물어 내 것과 견주고, 넷 가운데 하나를 골라요. 묻기 전에 ‘무엇을 하려고 묻는지’를 먼저 정해요. 인공지능 서비스는 대부분 만 13세가 넘어야 혼자 쓸 수 있으니 어른과 함께 물어보세요.</p>' + fld('내 아이디어', 'speak.idea', '') + [0, 1, 2].map(function (i) { return fld(NUM[i] + ' 인공지능의 아이디어', 'speak.ai.' + i, '', 1); }).join('') + fld('고른 것', 'speak.pick', '', 1) + fld('버린 것과 그 까닭', 'speak.drop', '') + '</div>' +
       monk('인공지능은 아이디어를 여러 개 주지만, 무엇을 고를지는 알려 주지 않는다네. 고르는 기준이 곧 자네 생각일세.') +
@@ -249,9 +249,9 @@ function stepSpeak(r, st, f, C, ms, T) {
 function stepKeep(r, st, f, C, ms, T) {
   var before = ((gp(st, 'pre.pick') + ' ' + (gp(st, 'pre.why') ? '왜냐하면 ' + gp(st, 'pre.why') : '')).trim()), after = [0, 1, 2, 3, 4, 5].map(function (i) { return gp(st, 'redo.' + i); }).filter(Boolean).join(' ');
   var mine = [0, 1, 2, 3, 4].map(function (i) { return gp(st, 'speak.cells.' + i); }).filter(Boolean).join(' ');
-  var card = ms ? '<div class="blk wonb won"><h2>나의 반박 카드 · ' + h(r.short) + '처럼 답하기</h2>' + fld('내 주장', 'card.a', gp(st, 'speak.idea')) + fld('짐작한 가장 센 반론', 'card.b', gp(st, 'speak.pick')) + fld('내가 준비한 답', 'card.c', gp(st, 'speak.cells.4')) + fld('실제로 받은 질문', 'card.d', gp(st, 'speak.q')) + fld('내 답과 상대의 반응', 'card.e', '') + fld('다음에 고칠 점', 'card.f', '') + '</div>'
+  var card = ms ? '<div class="blk wonb won"><h2>나의 경험카드 · ' + h(r.short) + '처럼 반론에 답하기</h2>' + fld('내 주장', 'card.a', gp(st, 'speak.idea')) + fld('짐작한 가장 센 반론', 'card.b', gp(st, 'speak.pick')) + fld('내가 준비한 답', 'card.c', gp(st, 'speak.cells.4')) + fld('실제로 받은 질문', 'card.d', gp(st, 'speak.q')) + fld('내 답과 상대의 반응', 'card.e', '') + fld('다음에 고칠 점', 'card.f', '') + '</div>'
     : '<div class="blk"><h2 class="fc">나의 경험카드 · ' + h(r.short) + '처럼 말하기</h2>' + fld('고른 것과 버린 것', 'card.a', gp(st, 'speak.pick')) + fld('해 본 일', 'card.c', '') + fld('들은 사람의 반응', 'card.d', '') + fld('해 보니 달라진 점', 'card.e', '') + '</div>';
-  return '<div><h1>' + T('경험카드 남기기', '반박 카드 남기기') + '</h1><p class="lead">' + T('말해 본 것을 그냥 흘려보내면 금방 잊어요. 카드에 남겨 두면 다음에 비슷한 일을 만났을 때 꺼내 쓸 수 있어요.', '반박 카드에는 내가 짐작한 반론과 실제로 받은 질문을 나란히 적는다. 둘이 달랐다면, 그 차이가 다음 말하기에서 고칠 곳이다.') + '</p></div>' +
+  return '<div><h1>' + T('경험카드 남기기', '경험카드 남기기 · 받은 반론') + '</h1><p class="lead">' + T('말해 본 것을 그냥 흘려보내면 금방 잊어요. 카드에 남겨 두면 다음에 비슷한 일을 만났을 때 꺼내 쓸 수 있어요.', '중급의 경험카드에는 내가 짐작한 반론과 실제로 받은 질문을 나란히 적는다. 둘이 달랐다면, 그 차이가 다음 말하기에서 고칠 곳이다.') + '</p></div>' +
     '<div class="blk"><h2>내 말이 달라진 곳</h2><div class="ba"><div><b>처음 한 말</b>' + (h(before) || '<span class="mute">읽기 단계에서 적지 않았어요</span>') + '</div><div class="af"><b>다시 한 말</b>' + (h(after) || '<span class="mute">찾고 견주기 단계에서 적지 않았어요</span>') + '</div></div>' + (mine ? '<div class="ba"><div class="af" style="grid-column:1/-1"><b>내 ' + T('아이디어', '주장') + ' (' + f.ko + ')</b>' + h(mine) + '</div></div>' : '') + '</div>' + card +
     '<div class="row noprint"><button class="btn ghost sm" data-act="print">이 카드 인쇄하기</button></div>';
 }
@@ -280,15 +280,15 @@ function pickGame(form) {
   v[q.empty] = ok ? o.t : '';
   return '<div class="blk pgame ' + form + '" id="g-' + q.id + '">' + ghead(f.scale + ' 균형체크', i, list.length) + '<div class="sit"><h3>' + q.said + '</h3></div>' +
     '<div class="pans">' + panBox(f, 0, v[0], ok && q.empty === 0 ? ' new' : '') + panBox(f, 1, v[1], ok && q.empty === 1 ? ' new' : '') + '</div>' +
-    '<div class="opts" role="group" aria-label="빈 ' + f.pans[q.empty] + ' 접시에 올릴 말 고르기">' + q.opts.map(function (x, n) { return '<button class="chip' + (sel === n ? (x.ok ? ' right' : ' wrong') : '') + '" data-act="ppick" data-p="' + q.id + '" data-i="' + n + '" aria-pressed="' + (sel === n) + '">' + h(x.t) + '</button>'; }).join('') + '</div>' +
-    (o ? (ok ? okbar('두 접시가 다 찼어요. 듣는 사람　' + q.after) : badbar(h(o.why))) : '<p class="cap">빈 ‘' + f.pans[q.empty] + '’ 접시에 올릴 말을 골라요.</p>') +
+    '<div class="opts" role="group" aria-label="빈 ' + f.pans[q.empty] + ' 쪽에 놓을 말 고르기">' + q.opts.map(function (x, n) { return '<button class="chip' + (sel === n ? (x.ok ? ' right' : ' wrong') : '') + '" data-act="ppick" data-p="' + q.id + '" data-i="' + n + '" aria-pressed="' + (sel === n) + '">' + h(x.t) + '</button>'; }).join('') + '</div>' +
+    (o ? (ok ? okbar('두 쪽이 다 있어요. 듣는 사람　' + q.after) : badbar(h(o.why))) : '<p class="cap">빈 ‘' + f.pans[q.empty] + '’ 쪽에 놓을 말을 골라요.</p>') +
     '<div class="row"><button class="btn ghost sm" data-act="preset" data-p="' + q.id + '">다시 하기</button><button class="btn ghost sm" data-act="pnext" data-key="k-' + form + '" data-n="' + list.length + '">다른 문제</button></div></div>';
 }
 function rebutGame(form) {
   var list = PR.ms.rebut[form], i = pcur('r-' + form, list.length), q = list[i], st = pst(q.id), f = FORMS[form], sel = st.sel, o = sel != null ? q.opts[sel] : null, ok = !!(o && o.ok);
   return '<div class="blk pgame ' + form + '" id="g-' + q.id + '">' + ghead(f.scale + ' 균형체크', i, list.length) + '<div class="sit"><p class="clm"><b>주장</b>“' + h(q.claim) + '”</p><p class="reb"><b>받은 반론</b>“' + h(q.rebut) + '”</p></div>' +
     '<div class="opts" role="group" aria-label="반론에 답 고르기">' + q.opts.map(function (x, n) { return '<button class="chip' + (sel === n ? (x.ok ? ' right' : ' wrong') : '') + '" data-act="ppick" data-p="' + q.id + '" data-i="' + n + '" aria-pressed="' + (sel === n) + '">' + h(x.t) + '</button>'; }).join('') + '</div>' +
-    (o ? (ok ? okbar('반론의 사실을 받아들이고, 다른 사실이나 방법으로 답했다.') : badbar(h(o.why))) : '<p class="cap">반대쪽 접시에 올릴 답을 고른다.</p>') +
+    (o ? (ok ? okbar('반론의 사실을 받아들이고, 다른 사실이나 방법으로 답했다.') : badbar(h(o.why))) : '<p class="cap">받은 반론에 할 답을 고른다.</p>') +
     '<div class="row"><button class="btn ghost sm" data-act="preset" data-p="' + q.id + '">다시 하기</button><button class="btn ghost sm" data-act="pnext" data-key="r-' + form + '" data-n="' + list.length + '">다른 문제</button></div></div>';
 }
 function fillGame(form, ms) {
@@ -301,28 +301,28 @@ function fillGame(form, ms) {
   var bank = q.bank.map(function (w, n) { return used[n] ? '' : '<button class="chip" data-act="fblk" data-p="' + q.id + '" data-i="' + n + '">' + h(w.t) + '</button>'; }).join('');
   return '<div class="blk pgame ' + form + '" id="g-' + q.id + '">' + ghead(f.scale + ' 균형체크', i, list.length) + '<p class="frame">' + html + '</p>' +
     '<div class="pool" aria-label="낱말 상자">' + (bank || '<span class="small mute">낱말을 모두 썼' + (ms ? '다' : '어요') + '</span>') + '</div>' +
-    (st.chk ? (allOk ? okbar(ms ? '두 접시가 다 찼다. 완성한 문장을 소리 내어 읽는다.' : '두 접시가 다 찼어요. 완성한 문장을 소리 내어 읽어 보세요.') : badbar(notes.map(h).join('<br>'))) : '') +
+    (st.chk ? (allOk ? okbar(ms ? '두 쪽이 다 있다. 완성한 문장을 소리 내어 읽는다.' : '두 쪽이 다 있어요. 완성한 문장을 소리 내어 읽어 보세요.') : badbar(notes.map(h).join('<br>'))) : '') +
     '<div class="row"><button class="btn sm" data-act="fchk" data-p="' + q.id + '">균형체크</button><button class="btn ghost sm" data-act="preset" data-p="' + q.id + '">다시 하기</button>' + (list.length > 1 ? '<button class="btn ghost sm" data-act="pnext" data-key="' + key + '" data-n="' + list.length + '">다른 문제</button>' : '') + '</div></div>';
 }
 var F3 = ['prep', 'aha', 'crib'];
 var SCALETABLE = '<div class="scroll ktable" style="margin-top:28px"><table><tr><th>균형체크</th><th>삼지작법</th><th>갈라내는 것</th><th>한쪽만 채운 말은</th></tr><tr><td>사실과 생각</td><td>프렙</td><td>확인된 일 / 내 판단</td><td>믿음을 얻지 못한다</td></tr><tr><td>이해와 행동</td><td>아하</td><td>알아듣는 것 / 하게 되는 것</td><td>고개만 끄덕이게 하고 끝난다</td></tr><tr><td>손실과 이익</td><td>크립</td><td>그대로 두면 잃는 것 / 바꾸면 얻는 것</td><td>겁만 주거나, 자랑으로 들린다</td></tr></table></div>';
 function scalePage(lv) {
-  if (lv === 'ms') return subhead('pr lv-ms', '<b>균형체크 연습</b>', '균형체크 연습', '중급은 저울에 반대쪽 접시를 하나 더 단다. 내 주장에 올 반론을 올려 보고, 그 반론을 받아들이면서 답하는 연습을 한다.', [['m-see', '1 반대쪽 접시 보기'], ['m-pick', '2 반론에 답 고르기'], ['m-fill', '3 채워 넣기']], lvsw('#/scale', 'ms')) +
-    '<section class="wrap sec" id="m-see" style="padding-top:36px"><h2><span class="hn">1</span>반대쪽 접시 보기</h2><p class="lead">반론이 사실일 때가 가장 어렵다. 아니라고 우기지 않고 답하는 길을 먼저 본다.</p><div class="blk wonb won" style="margin-top:18px"><p style="font-size:15.5px"><b>지호</b>　“우리 반은 단체 줄넘기에 나가야 해. 지난주 사흘 연습에 8개에서 23개까지 늘었어.”<br><b>민서</b>　“그건 아니지 않아? 작년에 줄넘기 꼴찌였잖아.”</p>' + won('민서의 반론은 사실일세. 사실인 반론을 아니라고 우기면 말이 무너지네. 그 사실은 받아들이게. 그런 다음, 그래도 올해는 다르다는 것을 다른 사실로 보여 주게.') +
+  if (lv === 'ms') return subhead('pr lv-ms', '<b>균형체크 연습</b>', '균형체크 연습', '중급은 균형체크를 마친 뒤에 한 가지를 더 한다. 내 주장에 올 반론을 적어 보고, 그 반론을 받아들이면서 답하는 연습을 한다.', [['m-see', '첫째 · 받은 반론 보기'], ['m-pick', '둘째 · 반론에 답 고르기'], ['m-fill', '셋째 · 채워 넣기']], lvsw('#/scale', 'ms')) +
+    '<section class="wrap sec" id="m-see" style="padding-top:36px"><h2>첫째 · 받은 반론 보기</h2><p class="lead">반론이 사실일 때가 가장 어렵다. 아니라고 우기지 않고 답하는 길을 먼저 본다.</p><div class="blk wonb won" style="margin-top:18px"><p style="font-size:15.5px"><b>지호</b>　“우리 반은 단체 줄넘기에 나가야 해. 지난주 사흘 연습에 8개에서 23개까지 늘었어.”<br><b>민서</b>　“그건 아니지 않아? 작년에 줄넘기 꼴찌였잖아.”</p>' + won('민서의 반론은 사실일세. 사실인 반론을 아니라고 우기면 말이 무너지네. 그 사실은 받아들이게. 그런 다음, 그래도 올해는 다르다는 것을 다른 사실로 보여 주게.') +
     '<p style="font-size:15.5px"><b>반론에 답</b>　“작년에 꼴찌였던 건 맞아. 그런데 작년에는 대회 전에 한 번도 맞춰 보지 않았고, 올해는 사흘 연습으로 벌써 23개까지 왔어.”</p></div></section>' +
-    '<section class="wrap sec" id="m-pick"><h2><span class="hn">2</span>반론에 답 고르기</h2><p class="lead">주장과 받은 반론을 읽고, 반대쪽 접시에 올릴 답을 셋 중에서 고른다. 쌍마다 두 문제다.</p><div class="grid g3c">' + F3.map(rebutGame).join('') + '</div></section>' +
-    '<section class="wrap sec" id="m-fill"><h2><span class="hn">3</span>채워 넣기</h2><p class="lead">문장의 빈칸에 낱말을 눌러 넣는다. 빈칸 아래 작은 글씨가 그 자리가 오를 접시다.</p><div class="grid g3c">' + F3.map(function (fm) { return fillGame(fm, true); }).join('') + '</div>' + SCALETABLE +
-    '<div class="strip" style="margin-top:36px"><a href="#/factory/ms"><b>다음은 논리공장</b><span>네 칸에 반론에 답하는 한 칸을 더해 조립한다</span></a><a href="#/ms"><b>중급 방으로</b><span>창업자가 받은 반론을 읽는다</span></a></div></section>';
-  return subhead('pr lv-elem', '<b>균형체크 연습</b>', '균형체크 연습', '저울은 점수판이 아닙니다. 한쪽 접시만 찬 말은 기운 말이고, 빈 접시를 채우면 같은 말이 통하는 말이 됩니다.', [['s-see', '1 채워 보기'], ['s-pick', '2 골라 올리기'], ['s-fill', '3 채워 넣기']], lvsw('#/scale', 'elem')) +
-    '<section class="wrap sec" id="s-see" style="padding-top:36px"><h2><span class="hn">1</span>채워 보기</h2><p class="lead">기운 말 하나에 빈 접시를 채워 봅니다. 듣는 사람의 대답이 어떻게 달라지는지 보세요.</p><div class="grid g3c">' + [0, 1, 2].map(function (i) { return '<div id="demo' + i + '">' + demo(i) + '</div>'; }).join('') + '</div></section>' +
-    '<section class="wrap sec" id="s-pick"><h2><span class="hn">2</span>골라 올리기</h2><p class="lead">빈 접시에 올릴 말을 셋 중에서 고릅니다. 쌍마다 세 문제입니다.</p><div class="grid g3c">' + F3.map(pickGame).join('') + '</div></section>' +
-    '<section class="wrap sec" id="s-fill"><h2><span class="hn">3</span>채워 넣기</h2><p class="lead">문장의 빈칸에 낱말을 눌러 넣습니다. 빈칸 아래 작은 글씨가 그 자리가 오를 접시입니다. 쌍마다 두 문제입니다.</p><div class="grid g3c">' + F3.map(function (fm) { return fillGame(fm, false); }).join('') + '</div>' + SCALETABLE +
+    '<section class="wrap sec" id="m-pick"><h2>둘째 · 반론에 답 고르기</h2><p class="lead">주장과 받은 반론을 읽고, 그 반론에 할 답을 셋 중에서 고른다. 쌍마다 두 문제다.</p><div class="grid g3c">' + F3.map(rebutGame).join('') + '</div></section>' +
+    '<section class="wrap sec" id="m-fill"><h2>셋째 · 채워 넣기</h2><p class="lead">문장의 빈칸에 낱말을 눌러 넣는다. 빈칸 아래 작은 글씨가 그 낱말이 드는 쪽이다.</p><div class="grid g3c">' + F3.map(function (fm) { return fillGame(fm, true); }).join('') + '</div>' + SCALETABLE +
+    '<div class="strip" style="margin-top:36px"><a href="#/factory/ms"><b>다음은 논리공장</b><span>네 칸을 조립하고 반론에 답한다</span></a><a href="#/ms"><b>중급 방으로</b><span>창업자가 받은 반론을 읽는다</span></a></div></section>';
+  return subhead('pr lv-elem', '<b>균형체크 연습</b>', '균형체크 연습', '균형체크는 점수판이 아닙니다. 한쪽만 있는 말은 기운 말이고, 빈 쪽을 채우면 같은 말이 통하는 말이 됩니다.', [['s-see', '첫째 · 채워 보기'], ['s-pick', '둘째 · 골라 채우기'], ['s-fill', '셋째 · 채워 넣기']], lvsw('#/scale', 'elem')) +
+    '<section class="wrap sec" id="s-see" style="padding-top:36px"><h2>첫째 · 채워 보기</h2><p class="lead">기운 말 하나에 빈 쪽을 채워 봅니다. 듣는 사람의 대답이 어떻게 달라지는지 보세요.</p><div class="grid g3c">' + [0, 1, 2].map(function (i) { return '<div id="demo' + i + '">' + demo(i) + '</div>'; }).join('') + '</div></section>' +
+    '<section class="wrap sec" id="s-pick"><h2>둘째 · 골라 채우기</h2><p class="lead">빈 쪽에 놓을 말을 셋 중에서 고릅니다. 쌍마다 세 문제입니다.</p><div class="grid g3c">' + F3.map(pickGame).join('') + '</div></section>' +
+    '<section class="wrap sec" id="s-fill"><h2>셋째 · 채워 넣기</h2><p class="lead">문장의 빈칸에 낱말을 눌러 넣습니다. 빈칸 아래 작은 글씨가 그 낱말이 드는 쪽입니다. 쌍마다 두 문제입니다.</p><div class="grid g3c">' + F3.map(function (fm) { return fillGame(fm, false); }).join('') + '</div>' + SCALETABLE +
     '<div class="strip" style="margin-top:36px"><a href="#/factory"><b>다음은 논리공장</b><span>살핀 말을 네 칸으로 조립합니다</span></a><a href="#/elem"><b>초급 방으로</b><span>창업자의 말을 균형체크로 살핍니다</span></a></div></section>';
 }
 /* ---------- 논리공장 ---------- */
 function factoryPage(lv) {
   var ms = lv === 'ms', src = ms ? PR.ms.blocks : PR.blocks;
-  return subhead('pr lv-' + (ms ? 'ms' : 'elem'), '<a href="#/factory">논리공장</a><span aria-hidden="true">/</span><b>워드댄싱</b>', '논리공장 · 워드댄싱', ms ? '문장 블록으로 말을 조립한다. 중급은 네 칸에 ‘반론에 답’ 한 칸이 더 있다. 받은 반론을 읽고, 그 반론에 맞는 답 블록까지 넣는다.' : '문장 블록을 네 칸에 넣어 말을 조립합니다. 비슷해 보이는 함정 블록이 섞여 있습니다. ‘버그 확인’을 누르면 고칠 곳에 빨간 점선이 생깁니다.', [['#/factory', '워드댄싱', 'on'], ['/code', '생각코딩', 'link']], lvsw('#/factory', lv)) +
+  return subhead('pr lv-' + (ms ? 'ms' : 'elem'), '<a href="#/factory">논리공장</a><span aria-hidden="true">/</span><b>워드댄싱</b>', '논리공장 · 워드댄싱', ms ? '문장 블록으로 말을 조립한다. 중급은 네 칸을 조립한 뒤 ‘반론에 답’을 하나 더 놓는다. 이것은 코드의 칸이 아니라 꼬리질문에 답하는 말이다. 받은 반론을 읽고, 그 반론에 맞는 답 블록까지 넣는다.' : '문장 블록을 네 칸에 넣어 말을 조립합니다. 비슷해 보이는 함정 블록이 섞여 있습니다. ‘버그 확인’을 누르면 고칠 곳에 빨간 점선이 생깁니다.', [['#/factory', '워드댄싱', 'on'], ['/code', '생각코딩', 'link']], lvsw('#/factory', lv)) +
     '<section class="wrap sec" style="padding-top:36px"><div class="fgrid" style="margin-top:0">' + F3.map(function (fm) { var list = src[fm], key = (ms ? 'mb-' : 'b-') + fm, i = pcur(key, list.length), C = ms ? FORMS[fm].cells.ms.concat(['반론에 답']) : FORMS[fm].cells.elem; return blockGame(list[i], pst(list[i].id), C, { i: i, n: list.length, key: key }).html; }).join('') + '</div>' +
     '<a class="nextcard" href="/code"><span>다음 창고</span><b>생각코딩</b><i>같은 네 칸으로 인공지능에게 만들어 달라고 할 앱의 설계도를 조립합니다. 버그가 있으면 앱도 엉뚱하게 나옵니다. 영역 일곱 개, 블록 스물여덟 개.</i><em>생각코딩으로 →</em></a></section>';
 }
@@ -339,7 +339,7 @@ function record() {
     var before = ((gp(st, 'pre.pick') + ' ' + (gp(st, 'pre.why') ? '왜냐하면 ' + gp(st, 'pre.why') : '')).trim()), after = [0, 1, 2, 3, 4, 5].map(function (i) { return gp(st, 'redo.' + i); }).filter(Boolean).join(' ');
     var rows = CARDF[r.level].map(function (c) { var v = gp(st, 'card.' + c[0]); return v ? '<div><dt>' + c[1] + '</dt><dd>' + h(v) + '</dd></div>' : ''; }).join('');
     if (!before && !after && !rows) return '';
-    return '<article class="mycard ' + r.form + (r.level === 'ms' ? ' won' : '') + '"><header><span class="mk">' + (r.level === 'ms' ? '반박 카드' : '경험카드') + '</span><b>' + h(r.short) + '처럼 ' + (r.level === 'ms' ? '답하기' : '말하기') + '</b><span class="ml">' + LV[r.level].ko + ' · ' + f.ko + (st.done && st.done.keep ? ' · 도장 받음' : ' · 쓰는 중') + '</span></header>' +
+    return '<article class="mycard ' + r.form + (r.level === 'ms' ? ' won' : '') + '"><header><span class="mk">' + '경험카드' + '</span><b>' + h(r.short) + '처럼 ' + (r.level === 'ms' ? '답하기' : '말하기') + '</b><span class="ml">' + LV[r.level].ko + ' · ' + f.ko + (st.done && st.done.keep ? ' · 도장 받음' : ' · 쓰는 중') + '</span></header>' +
       (before || after ? '<div class="ba"><div><b>처음 한 말</b>' + (h(before) || '—') + '</div><div class="af"><b>다시 한 말</b>' + (h(after) || '—') + '</div></div>' : '') + (rows ? '<dl>' + rows + '</dl>' : '<p class="small mute">카드 칸은 아직 비어 있어요. 방의 ‘남기기’에서 적습니다.</p>') +
       '<footer class="noprint"><a href="#/room/' + id + '/keep">카드 고치기</a></footer></article>'; }).join('');
   var glv = S.growLv || (last ? last.level : 'elem');
@@ -348,7 +348,7 @@ function record() {
     '<div class="scroll" style="margin-top:12px"><table><tr><th></th><th>시작 전</th><th>마친 뒤</th><th>한 달 뒤</th></tr>' + GROW[glv].map(function (g, i) { var k = growKey(glv, i); return '<tr><td><b>' + g[0] + '</b><br><span class="small mute">' + g[1] + '</span></td>' + [0, 1, 2].map(function (t) { var v = (S.growth[k] || (glv === 'ms' ? S.growth[i] : null) || {})[t]; return '<td><div class="g3" role="group" aria-label="' + g[0] + '">' + [1, 2, 3].map(function (n) { return '<button data-act="grow" data-i="' + k + '" data-t="' + t + '" data-v="' + n + '" aria-pressed="' + (v === n) + '">' + n + '</button>'; }).join('') + '</div></td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
   return '<section class="wrap" style="padding-top:36px"><h1 style="font-size:36px;font-weight:900;color:var(--navy)">내 기록</h1><p class="lead" style="font-size:17px">내가 남긴 카드와 도장, 달라진 내 말을 한곳에서 봅니다. 가입이 없어서 기록은 이 기기의 이 브라우저에만 남습니다.</p>' +
     (last ? '<a class="card" href="#/room/' + last.id + '/' + nextStep(last.id) + '" style="margin-top:22px;background:var(--navy);color:#fff;border:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px 26px"><div><div class="small" style="color:#F2D9A0;font-weight:700">이어 하기 · ' + LV[last.level].ko + '</div><div style="font-size:22px;font-weight:900">' + h(last.name) + '의 방</div><div class="small" style="color:#E4EAF3">다섯 걸음 가운데 ' + doneN(rs(last.id)) + '걸음을 마쳤습니다</div></div><span class="btn" style="background:#fff;color:var(--navy);border-color:#fff">이어서 하기 →</span></a>' : '') +
-    '<h2 class="gh" id="cards">내 카드</h2><p class="lead" style="font-size:15px">쓴 카드는 여기에 모입니다. 적는 대로 이 기기에 남습니다.</p>' + '<form class="wcard noprint" id="write" data-form="wcard"><div><b>카드 쓰기</b><p>카드는 창업자의 방 다섯째 걸음 ‘남기기’에서 씁니다. 방을 고르면 그 카드로 바로 갑니다.</p></div><div class="field"><label for="wc-room">어느 방의 카드</label><select id="wc-room" name="room">' + D.order.map(function (id) { var r = D.rooms[id]; return '<option value="' + id + '"' + (last && last.id === id ? ' selected' : '') + '>' + h(r.short) + ' · ' + LV[r.level].ko + ' ' + (r.level === 'ms' ? '반박 카드' : '경험카드') + '</option>'; }).join('') + '</select></div><button class="btn" type="submit">카드 쓰러 가기</button></form>' + (cards ? '<div class="mycards">' + cards + '</div>' : '<div class="box" style="margin-top:16px"><p style="font-size:15.5px">아직 카드가 없습니다. 방 하나를 골라 다섯 걸음을 걸으면 첫 카드가 생깁니다.</p><p style="margin-top:12px"><a class="btn sm" href="#/elem">초급 방 고르기</a></p></div>') +
+    '<h2 class="gh" id="cards">내 카드</h2><p class="lead" style="font-size:15px">쓴 카드는 여기에 모입니다. 적는 대로 이 기기에 남습니다.</p>' + '<form class="wcard noprint" id="write" data-form="wcard"><div><b>카드 쓰기</b><p>카드는 창업자의 방 다섯째 걸음 ‘남기기’에서 씁니다. 방을 고르면 그 카드로 바로 갑니다.</p></div><div class="field"><label for="wc-room">어느 방의 카드</label><select id="wc-room" name="room">' + D.order.map(function (id) { var r = D.rooms[id]; return '<option value="' + id + '"' + (last && last.id === id ? ' selected' : '') + '>' + h(r.short) + ' · ' + LV[r.level].ko + ' ' + '경험카드' + '</option>'; }).join('') + '</select></div><button class="btn" type="submit">카드 쓰러 가기</button></form>' + (cards ? '<div class="mycards">' + cards + '</div>' : '<div class="box" style="margin-top:16px"><p style="font-size:15.5px">아직 카드가 없습니다. 방 하나를 골라 다섯 걸음을 걸으면 첫 카드가 생깁니다.</p><p style="margin-top:12px"><a class="btn sm" href="#/elem">초급 방 고르기</a></p></div>') +
     '<h2 id="stamps" style="margin-top:44px;font-size:26px;font-weight:900;color:var(--navy)">도장판</h2><p class="lead" style="font-size:15px">방의 다섯 걸음을 마치고 카드를 저장하면 도장이 찍힙니다.</p><div class="stamps">' + D.order.map(function (id) { var r = D.rooms[id], n = doneN(S.rooms[id]); return '<a class="stamp ' + r.form + (n >= NS ? ' on' : '') + '" href="#/room/' + id + '"><span class="seal">' + (n >= NS ? '말했다' : n + '/' + NS) + '</span><span class="sn">' + h(r.short) + '</span><span class="sl">' + LV[r.level].ko + ' · ' + FORMS[r.form].ko + '</span></a>'; }).join('') + '</div>' +
     '<h2 style="margin-top:44px;font-size:26px;font-weight:900;color:var(--navy)">다녀온 방</h2><div style="margin-top:16px">' + table + '</div>' +
     '<h2 id="grow" style="margin-top:44px;font-size:26px;font-weight:900;color:var(--navy)">말하기 성장표</h2><p class="lead" style="font-size:15px">1 아직 어렵다 · 2 가끔 한다 · 3 스스로 한다. 점수가 아니라 달라진 곳을 보는 표입니다.</p><div style="margin-top:16px">' + grow + '</div>' +
@@ -360,14 +360,14 @@ function record() {
 /* ---------- 부모·선생님 ---------- */
 function guide() {
   var det = function (list) { return list.map(function (s, i) { return '<details class="acc"><summary><span class="an">' + ('0' + (i + 1)).slice(-2) + '</span><span class="at">' + h(s.title) + '</span><span class="ai" aria-hidden="true"></span></summary><div class="reading">' + s.html + '</div></details>'; }).join(''); };
-  var both = [['읽기', '‘읽기 전에’에 내 생각을 한두 줄 적고 이야기를 읽습니다.', '같은 질문에 답하고 이야기를 다시 읽습니다. 출처 링크를 열어 볼 수 있습니다.'], ['찾고 견주기', '삼장법사의 질문에 답을 적어 네 칸을 찾고, 다듬은 네 칸과 견줍니다. (책에서는 찾기와 견주기 두 단계)', '초급은 블록 여덟 개로 네 칸을 조립하고 ‘버그 확인’으로 맞춰 봅니다. 그다음 다듬은 네 칸을 열어 견줍니다.'], ['균형체크', '네 문장의 번호를 두 쪽에 나누어 적습니다.', '문장마다 접시를 고르고, 책의 답과 견줍니다.'], ['말하기', '아이디어를 고르고 네 칸으로 씁니다.', '쓴 네 칸을 보며 시계에 맞춰 소리 내어 말합니다.'], ['남기기', '종이 카드에 적습니다.', '카드를 저장하고 도장을 받습니다. 처음 한 말과 다시 한 말이 나란히 남습니다.']];
+  var both = [['읽기', '‘읽기 전에’에 내 생각을 한두 줄 적고 이야기를 읽습니다.', '같은 질문에 답하고 이야기를 다시 읽습니다. 출처 링크를 열어 볼 수 있습니다.'], ['찾고 견주기', '삼장법사의 질문에 답을 적어 네 칸을 찾고, 다듬은 네 칸과 견줍니다. (책에서는 찾기와 견주기 두 단계)', '초급은 블록 여덟 개로 네 칸을 조립하고 ‘버그 확인’으로 맞춰 봅니다. 그다음 다듬은 네 칸을 열어 견줍니다.'], ['균형체크', '네 문장의 번호를 두 쪽에 나누어 적습니다.', '문장마다 어느 쪽인지 고르고, 책의 답과 견줍니다.'], ['말하기', '아이디어를 고르고 네 칸으로 씁니다.', '쓴 네 칸을 보며 시계에 맞춰 소리 내어 말합니다.'], ['남기기', '종이 카드에 적습니다.', '카드를 저장하고 도장을 받습니다. 처음 한 말과 다시 한 말이 나란히 남습니다.']];
   return '<section class="wrap" style="padding-top:36px"><h1 style="font-size:36px;font-weight:900;color:var(--navy)">부모·선생님께</h1><p class="lead" style="font-size:17px">이 사이트는 유창한 말솜씨가 아니라 말의 짜임을 연습합니다. 어른의 몫은 답을 고쳐 주는 것이 아니라 “왜?”, “그래서?”를 물어 주는 것입니다.</p>' +
     '<div class="two"><div class="box w"><h3>함께 읽는 법</h3><ul><li>창업자 한 명을 하루 한두 단계씩, 일주일에 걸쳐 읽습니다. 한 방에 15분 안팎이 걸립니다.</li><li>“틀렸어” 대신 “둘째 칸이 비었네”, “그 반론에는 어느 칸으로 답할래?” 하고 짚어 줍니다.</li><li>말하기 단계는 꼭 한 사람 이상 앞에서 합니다.</li><li>인공지능에게 묻는 단계는 만 13세 미만이면 곁에서 함께 합니다.</li></ul></div>' +
     '<div class="box"><h3>이 사이트가 지키는 것</h3><ul><li>창업자의 말을 지어내지 않습니다. 기사·회사 기록·인터뷰에 있는 것만 쓰고 출처를 답니다.</li><li>밑줄은 삼장법사가 교육용으로 고친 곳이며, 창업자가 한 말이 아닙니다.</li><li>인물과 사업의 성패를 평가하지 않습니다. 아이디어를 말로 옮긴 장면만 다룹니다.</li><li>기록은 서버로 보내지 않고 이 기기에만 남깁니다.</li></ul></div></div>' +
     '<h2 class="gh">책과 사이트 함께 쓰는 법</h2><p class="lead" style="font-size:15px">책은 읽고 손으로 쓰는 곳, 사이트는 맞춰 보고 소리 내어 말하는 곳입니다. 책 없이 사이트만 써도 끝까지 할 수 있습니다.</p><div class="scroll ktable" style="margin-top:16px"><table><tr><th>걸음</th><th>책에서는</th><th>사이트에서는</th></tr>' + both.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
-    '<h2 class="gh">초급과 중급은 무엇이 다른가</h2><div class="scroll ktable" style="margin-top:16px"><table><tr><th></th><th>초급 · 고르고 말하기</th><th>중급 · 반박에 답하기</th></tr>' +
-    [['답하는 질문', '“왜 그렇게 생각해?”', '“그건 아니지 않아?”'], ['대략의 독자', '초등 고학년부터', '중·고등학생부터'], ['처음 내 말', '두 가지 중 고르고 “왜냐하면”', '선택지를 스스로 만들고 고름'], ['다시 한 말', '네 칸', '네 칸 + 반론에 답하는 한 칸'], ['균형체크', '그 코드의 쌍 하나', '쌍 하나 + 반론'], ['말하기', '30초', '1분 + 질문에 30초로 답하기'], ['남는 것', '경험카드', '반박 카드'], ['길잡이', '삼장법사', '삼장법사 + 반론을 올리는 원효대사']].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
-    '<h2 class="gh" id="before">책을 펴기 전에</h2><p class="lead" style="font-size:15px">이 책이 왜 말하기에서 시작하는지, 세 코드와 세 쌍의 균형체크가 어디서 왔는지를 적은 글입니다(글 안에서는 책대로 ‘틀’, ‘저울’이라고 부릅니다). 책 앞머리에 실린 글을 그대로 옮겼습니다. 제목을 누르면 펼쳐집니다.</p>' +
+    '<h2 class="gh">초급과 중급은 무엇이 다른가</h2><div class="scroll ktable" style="margin-top:16px"><table><tr><th></th><th>초급 · 고르고 말하기</th><th>중급 · 반론에 답하기</th></tr>' +
+    [['답하는 질문', '“왜 그렇게 생각해?”', '“그건 아니지 않아?”'], ['대략의 독자', '초등 고학년부터', '중·고등학생부터'], ['처음 내 말', '두 가지 중 고르고 “왜냐하면”', '선택지를 스스로 만들고 고름'], ['다시 한 말', '네 칸', '네 칸. 그 뒤에 반론에 답하기'], ['균형체크', '그 코드의 쌍 하나', '쌍 하나. 그 뒤에 받은 반론'], ['말하기', '30초', '1분 + 질문에 30초로 답하기'], ['남는 것', '경험카드', '경험카드(받은 반론까지)'], ['길잡이', '삼장법사', '삼장법사 + 반론을 올리는 원효대사']].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
+    '<h2 class="gh" id="before">책을 펴기 전에</h2><p class="lead" style="font-size:15px">이 책이 왜 말하기에서 시작하는지, 세 코드와 세 쌍의 균형체크가 어디서 왔는지를 적은 글입니다. 책 앞머리에 실린 글을 지금의 낱말(코드, 균형체크)로 고쳐 옮겼습니다. 제목을 누르면 펼쳐집니다.</p>' +
     '<div class="before"><div class="lv-elem"><h3 class="gs">초급 책 · 부모·선생님께</h3><div class="dlist">' + det(D.reading.sections.concat([{ title: '이 책은 쓰기에서 끝나지 않고 말로 끝납니다', html: D.reading.together }])) + '</div></div>' +
     '<div class="lv-ms"><h3 class="gs">중급 책 · 학생과 함께 읽는 분께</h3><div class="dlist">' + det(D.readingMs.sections) + '</div></div></div></section>';
 }

@@ -320,7 +320,7 @@ export default function Speak() {
       {phase === 'done' && (
         <section className={s.panel}>
           <h2>균형체크 · {check.name}</h2>
-          <p className={s.soft}>두 쪽이 함께 있어야 말이 섭니다. 방금 한 말에 있었던 쪽에 표시하세요. 점수는 없습니다.</p>
+          <p className={s.soft}>먼저 방금 한 말을 두 쪽으로 가르고, 그다음 둘 다 있는지 봅니다. 있었던 쪽에 표시하세요. 두 쪽이 함께 있어야 말이 섭니다. 점수는 없습니다.</p>
           <div className={s.sides}>
             {check.sides.map((side, i) => (
               <label key={i}>

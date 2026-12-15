@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import s from './study.module.css';
 
-// AI 쓰기 전에 잠깐!: 한 화면에 질문 하나씩 답하면 AI에게 시킬 말이 네 칸으로 만들어집니다.
+// AI 쓰기 전에 잠깐!: 한 화면에 질문 하나씩 답하면 AI에게 시킬 말이 네 칸(행동 · 이유 · 방법 · 다시 행동)으로 만들어집니다.
 // 이 화면은 AI를 부르지 않습니다. 주장은 내가 쓰고, 만들어진 글은 내가 쓰는 AI 대화창에 붙여 넣습니다.
 
 const WHERE = ['숙제', '발표', '보고', '회의', '면접', '글쓰기'];
@@ -26,10 +26,10 @@ export default function Before() {
   const c = claim.trim().replace(/[.。]$/, '');
   const cells = j
     ? [
-        { no: 1, name: '해 줄 일', text: j.ask(c) },
-        { no: 2, name: '까닭', text: `${where}에서 ${task.trim().replace(/[.。]$/, '')}. 무엇을 말할지는 내가 정했고, 너에게는 재료만 받으려고 해.` },
-        { no: 3, name: '원하는 모습', text: j.shape },
-        { no: 1, name: '받을 형식', text: `${j.form} 글을 대신 완성하지는 마.` },
+        { no: 1, name: '행동', text: j.ask(c) },
+        { no: 2, name: '이유', text: `${where}에서 ${task.trim().replace(/[.。]$/, '')}. 무엇을 말할지는 내가 정했고, 너에게는 재료만 받으려고 해.` },
+        { no: 2, name: '방법', text: `${j.shape} ${j.form}` },
+        { no: 1, name: '다시 행동', text: '지금은 그 목록만 먼저 줘. 글을 대신 완성하지는 마.' },
       ]
     : [];
   const prompt = cells.map((x) => x.text).join('\n');

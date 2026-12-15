@@ -120,7 +120,7 @@
       '<button type="button" class="bt sm" data-ed="exit">고치기 모드 끝내기</button></div>';
   }
   function report() {
-    var d = new Date(), out = ['[BALANCE 3 글 고치기] ' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' · ' + list.length + '곳', ''];
+    var d = new Date(), out = ['[창업자의 방 글 고치기] ' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' · ' + list.length + '곳', ''];
     list.forEach(function (x, i) { out.push((i + 1) + '. 화면: ' + x.page); out.push('   원래: ' + x.before.replace(/\n/g, ' / ')); out.push('   고침: ' + x.after.replace(/\n/g, ' / ')); out.push(''); });
     return out.join('\n');
   }
