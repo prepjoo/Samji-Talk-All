@@ -235,6 +235,7 @@ export default function Speak() {
                 <span className="code">{f.code.map((n, i) => <span key={i} className={`n n${n}`}>{n}</span>)}</span>
                 {f.name}
               </b>
+              <small>{f.cells.map((c) => c.name).join(' · ')}</small>
               <span>{f.when}</span>
             </button>
           ))}

@@ -27,7 +27,7 @@ export default function Study({ id }: { id: StudyId }) {
           {st.modules.map((m, i) => (
             <li key={i} className={open === i ? s.openMod : ''}>
               <button type="button" aria-expanded={open === i} onClick={() => setOpen(i)}>
-                {m.code.length > 0 && <Nums code={m.code} />} <b>{m.goal}</b>
+                {m.code.length > 0 && <Nums code={m.code} />}{m.code.length > 0 && <small className={s.cellnames}>{(m.labels ?? st.cells.slice(0, m.code.length)).join(' · ')}</small>} <b>{m.goal}</b>
               </button>
               {open === i && (
                 <dl>

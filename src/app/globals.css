@@ -99,7 +99,7 @@ a.card:hover { border-color: var(--navy); transform: translateY(-1px); }
 .plain { border-collapse: collapse; margin: 0.6em 0 1em; }
 .plain th, .plain td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .plain th { white-space: nowrap; }
-.order { padding-left: 1.2em; }
+.order { list-style: none; padding-left: 0; }
 .order li { margin-bottom: 0.7em; }
 .go { display: inline-block; padding: 10px 18px; background: var(--navy); color: #fff; border-radius: 999px; text-decoration: none; font-weight: 700; }
 .crumb { font-size: 0.9rem; color: var(--soft); }

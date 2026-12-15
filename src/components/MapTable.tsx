@@ -15,7 +15,7 @@ export default function MapTable() {
         (f) =>
           (!app || f.from.includes(app)) &&
           (!status || f.status === status) &&
-          (!q || `${f.name} ${f.what} ${f.old || ''} ${f.note || ''}`.includes(q)),
+          (!q || `${f.name} ${f.what}`.includes(q)),
       ),
     [app, status, q],
   );
@@ -50,7 +50,7 @@ export default function MapTable() {
         </label>
         <label>
           찾기
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="기능 이름, 옛 이름" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="기능 이름, 하는 일" />
         </label>
         <span className="shown">{rows.length}개 보임</span>
       </div>
@@ -61,9 +61,8 @@ export default function MapTable() {
               <th>새 자리</th>
               <th>기능</th>
               <th>하는 일</th>
-              <th>옛 앱 · 옛 이름</th>
+              <th>옛 앱</th>
               <th>상태</th>
-              <th>메모</th>
             </tr>
           </thead>
           <tbody>
@@ -80,12 +79,8 @@ export default function MapTable() {
                     )}
                   </td>
                   <td data-th="하는 일">{f.what}</td>
-                  <td data-th="옛 앱 · 옛 이름">
-                    {f.from.map((a) => APPS[a].name).join(', ')}
-                    {f.old && <small> · {f.old}</small>}
-                  </td>
+                  <td data-th="옛 앱">{f.from.map((a) => APPS[a].name).join(', ')}</td>
                   <td data-th="상태"><span className={`badge ${f.status}`}>{STATUS_LABEL[f.status]}</span></td>
-                  <td data-th="메모">{f.note || ''}</td>
                 </tr>
               );
             })}

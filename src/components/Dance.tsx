@@ -8,6 +8,13 @@ import s from './dance.module.css';
 
 const DONE_KEY = 'samji-all:dance-done';
 
+// 2단계의 장을 마칠 때 받는 이름. 네 칸 판의 어린이 문제를 모두 마치면 한 번 보여 줍니다.
+const NAME_OF: Record<string, { name: string; en: string; cells: string; when: string; from: string }> = {
+  first: { name: '프렙', en: 'PREP', cells: '주장 · 근거 · 증명 · 다시 주장', when: '상대가 내 생각을 기다릴 때', from: '1-2-3-1의 네 칸은 임재춘 『쓰기의 공식, 프렙!』(반니, 2019)으로 널리 알려진 방법입니다.' },
+  second: { name: '아하', en: 'AWHA', cells: '행동 · 이유 · 방법 · 다시 행동', when: '상대가 할 일을 기다릴 때, 부탁할 때', from: '1-2-2-1은 지은이가 종·인·유의 뼈대 위에 새로 지은 짜임입니다.' },
+  third: { name: '크립', en: 'CRIB', cells: '문제 상황 · 손실 · 아이디어 · 이익', when: '아무도 묻지 않았는데 내가 먼저 꺼낼 때', from: '3-2-1-2는 지은이가 종·인·유의 뼈대 위에 새로 지은 짜임입니다.' },
+};
+
 function loadDone(): string[] {
   try {
     return JSON.parse(localStorage.getItem(DONE_KEY) ?? '[]');
@@ -45,8 +52,20 @@ export default function Dance({ id }: { id: DanceId }) {
     }
   }
 
+  const named = NAME_OF[id];
+  const earned = named && lifeAt > 0 && boards.slice(0, lifeAt).every((b) => done.includes(b.id));
+
   return (
     <div className={s.root}>
+      {earned && (
+        <section className={s.named} aria-live="polite">
+          <p className={s.namedTop}>이 코드를 익혔습니다. 이제부터 이 코드를 이렇게 부릅니다.</p>
+          <p className={s.namedName}>{named.name} <span>{named.en}</span></p>
+          <p>{named.cells}. {named.when} 씁니다. 3단계에서는 이 이름으로 골라 30초로 말합니다.</p>
+          <p className={s.namedFrom}>{named.from}</p>
+          <a href="/speak">3단계 · 30초 말하기로</a>
+        </section>
+      )}
       {isBuild && (
         <div className={s.pickers}>
           <div className={s.segs} role="group" aria-label="수준 고르기">

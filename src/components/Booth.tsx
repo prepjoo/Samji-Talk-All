@@ -165,6 +165,7 @@ export default function Booth() {
             {FRAMES.map((x) => (
               <button key={x.id} type="button" onClick={() => startTalk(x.id)}>
                 <b><span className="code">{x.code.map((n, i) => <span key={i} className={`n n${n}`}>{n}</span>)}</span>{x.name}</b>
+                <span>{x.cells.map((c) => c.name).join(' · ')}</span>
                 <span>{x.when}</span>
               </button>
             ))}

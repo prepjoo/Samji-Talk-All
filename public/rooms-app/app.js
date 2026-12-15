@@ -163,7 +163,7 @@ function stepRead(r, st, f, C, ms, T) {
       '<p class="small mute">아직이면 아래에서 같이 읽어요.</p></div>' : '') +
     '<div class="blk tint"><h2>읽기 전에</h2>' + pre + '</div>' +
     (r.words.length ? '<div class="words"><b class="fc">미리 알아 두기</b>　' + r.words.map(function (w) { return '<b>' + h(w[0]) + '</b> ' + h(w[1]); }).join(' · ') + '</div>' : '') +
-    '<div class="story">' + r.story.map(function (s, i) { return '<div class="scene"><h3>' + (i + 1) + '. ' + h(s.title) + '</h3><p>' + s.text + '</p></div>'; }).join('') + '</div>' +
+    '<div class="story">' + r.story.map(function (s, i) { return '<div class="scene"><h3>' + h(s.title) + '</h3><p>' + s.text + '</p></div>'; }).join('') + '</div>' +
     (ms ? '<div class="blk wonb won"><h2>받은 반론과 대답</h2><div class="scroll" style="border:0;padding:0;background:transparent"><table><tr><th>반론</th><th>누가</th><th>내놓은 것</th><th>답한 칸</th></tr>' + r.rebuts.map(function (b) { return '<tr><td>' + h(b[0]) + '</td><td>' + h(b[1]) + '</td><td>' + h(b[2]) + '</td><td>' + h(b[3]) + '</td></tr>'; }).join('') + '</table></div></div>' : '') +
     (r.timeline.length ? '<div><b>한눈에 보는 이야기</b><div class="tl" style="margin-top:14px">' + r.timeline.map(function (t) { return '<div><b>' + h(t[0]) + '</b>' + h(t[1]) + '</div>'; }).join('') + '</div></div>' : '') +
     (r.know ? '<div class="blk tint"><h2 class="fc">지식 상자 · ' + h(r.know[0]) + '</h2><p style="font-size:15px">' + h(r.know[1]) + '</p></div>' : '') +

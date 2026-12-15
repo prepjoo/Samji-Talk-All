@@ -50,3 +50,4 @@
 .lensrow button[aria-pressed='true'] { background: #fff3e0; color: var(--ink); border: 1px solid #e0a040; }
 .field input { width: 100%; box-sizing: border-box; }
 .panel h2 small { font-weight: 500; color: var(--soft); font-size: 0.9rem; }
+.cellnames { color: var(--soft); font-size: 0.85rem; }

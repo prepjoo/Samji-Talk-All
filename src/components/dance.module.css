@@ -67,3 +67,11 @@
 .sets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .sets button { background: transparent; color: var(--soft); border: 1.5px solid var(--line); padding: 7px 14px; font-weight: 600; }
 .sets button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.named { border: 2px solid var(--navy); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; background: var(--paper); display: grid; gap: 6px; }
+.named p { margin: 0; }
+.namedTop { color: var(--soft); font-size: 0.92rem; }
+.namedName { font-size: 1.8rem; font-weight: 900; color: var(--navy); }
+.namedName span { font-size: 1rem; font-weight: 700; color: var(--soft); margin-left: 6px; }
+.namedFrom { color: var(--soft); font-size: 0.88rem; }
+.named a { justify-self: start; font-weight: 700; }
